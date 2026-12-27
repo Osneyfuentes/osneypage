@@ -310,11 +310,11 @@
           <div>
             <small>Total estimado</small>
             <span class="mono" id="summary-server" style="font-size: 0.85rem; color: var(--text-main);">Minibia · Génesis</span>
-            <small class="mono" id="tasa-display" style="margin-top: 2px;">Tasa: 1110.00 Bs/USDT</small>
+            <small class="mono" id="tasa-display" style="margin-top: 2px;">Tasa: 1.111,50 Bs/USDT</small>
           </div>
           <div>
             <div class="calc-total mono" id="total-usdt">15.00 USDT</div>
-            <div class="calc-bs mono" id="total-bs">≈ 16,650.00 Bs.</div>
+            <div class="calc-bs mono" id="total-bs">≈ 16.672,50 Bs.</div>
           </div>
         </div>
 
@@ -351,7 +351,7 @@
           </div>
           <h3>Minibia — Génesis</h3>
           <div class="price-big mono" id="card-price-genesis">15.00 <span>USDT / 1 KK</span></div>
-          <div class="price-bs-sub mono" id="card-bs-genesis">≈ 16,650.00 Bs.</div>
+          <div class="price-bs-sub mono" id="card-bs-genesis">≈ 16.672,50 Bs.</div>
           <ul class="list">
             <li>Entrega directa cara a cara o por banco/correo.</li>
             <li>Trato directo y verificación antes de pagar.</li>
@@ -366,7 +366,7 @@
           </div>
           <h3>Minibia — Némesis</h3>
           <div class="price-big mono" id="card-price-nemesis">15.00 <span>USDT / 1 KK</span></div>
-          <div class="price-bs-sub mono" id="card-bs-nemesis">≈ 16,650.00 Bs.</div>
+          <div class="price-bs-sub mono" id="card-bs-nemesis">≈ 16.672,50 Bs.</div>
           <ul class="list">
             <li>Entrega segura en ciudad principal o punto acordado.</li>
             <li>Atención para pedidos pequeños y grandes.</li>
@@ -433,7 +433,7 @@
     // =========================================================================
     // CONFIGURACIÓN RÁPIDA — EDITA SOLO AQUÍ
     // =========================================================================
-    const TASA_BS_POR_USDT = 1110.00;       // <-- Cambia aquí tu tasa en Bs
+    const TASA_BS_POR_USDT = 1111.50;       // <-- Cambia aquí tu tasa en Bs
     const WHATSAPP_NUMBER  = '584120000000'; // <-- Tu número con código de país (sin + ni espacios)
     const FACEBOOK_USER    = 'tu.usuario';   // <-- Tu usuario de Facebook / Messenger
 
@@ -485,20 +485,17 @@
       const totalUsdt = qty * info.pricePerKK;
       const totalBs = totalUsdt * TASA_BS_POR_USDT;
 
-      // Actualizar calculadora
       document.getElementById('rate-label').textContent = `${info.pricePerKK.toFixed(2)} USDT / 1 KK`;
       document.getElementById('summary-server').textContent = `Minibia · ${info.name}`;
       document.getElementById('tasa-display').textContent = `Tasa: ${formatBs(TASA_BS_POR_USDT)} Bs/USDT`;
       document.getElementById('total-usdt').textContent = `${totalUsdt.toFixed(2)} USDT`;
       document.getElementById('total-bs').textContent = `≈ ${formatBs(totalBs)} Bs.`;
 
-      // Actualizar tarjetas de servidores
       document.getElementById('card-price-genesis').innerHTML = `${RATES.genesis.pricePerKK.toFixed(2)} <span>USDT / 1 KK</span>`;
       document.getElementById('card-bs-genesis').textContent = `≈ ${formatBs(RATES.genesis.pricePerKK * TASA_BS_POR_USDT)} Bs.`;
       document.getElementById('card-price-nemesis').innerHTML = `${RATES.nemesis.pricePerKK.toFixed(2)} <span>USDT / 1 KK</span>`;
       document.getElementById('card-bs-nemesis').textContent = `≈ ${formatBs(RATES.nemesis.pricePerKK * TASA_BS_POR_USDT)} Bs.`;
 
-      // Actualizar links directos
       const message = buildOrderMessage();
       document.getElementById('ws-link').href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
       document.getElementById('fb-link').href = `https://m.me/${FACEBOOK_USER}`;
