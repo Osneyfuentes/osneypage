@@ -159,6 +159,31 @@
     }
     .field input:focus, .field select:focus { border-color: var(--accent); }
 
+    .payment-box {
+      margin-top: 10px; padding: 14px; border-radius: 12px;
+      background: rgba(0, 212, 255, 0.06);
+      border: 1px solid rgba(0, 212, 255, 0.24);
+    }
+    .payment-box-head {
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 8px; margin-bottom: 6px;
+    }
+    .payment-box-title {
+      font-size: 0.78rem; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.05em; color: var(--accent);
+    }
+    .copy-mini {
+      padding: 4px 10px; border-radius: 8px; border: 1px solid var(--border-accent);
+      background: var(--bg-surface-2); color: var(--text-main);
+      font-size: 0.75rem; font-weight: 600; cursor: pointer;
+    }
+    .payment-detail {
+      font-size: 0.9rem; color: var(--text-main); word-break: break-word;
+    }
+    .payment-note {
+      font-size: 0.76rem; color: var(--text-muted); margin-top: 4px;
+    }
+
     .calc-result {
       margin-top: 14px; padding: 14px 16px; border-radius: 12px;
       background: rgba(245, 185, 66, 0.08);
@@ -261,8 +286,8 @@
         </h1>
         <p>
           Trato directo en los servidores <strong>Génesis</strong> y <strong>Némesis</strong>.
-          Cotiza tu pedido en <strong>USDT</strong> o <strong>Bs.</strong> y abre el chat de
-          WhatsApp o Facebook con tu mensaje ya listo.
+          Cotiza tu pedido en <strong>USDT</strong> o <strong>Bs.</strong>, consulta los datos
+          del método elegido y abre WhatsApp o Facebook con tu mensaje listo.
         </p>
         <div class="hero-actions">
           <a href="#precios" class="btn btn-primary">Ver servidores y precios</a>
@@ -270,10 +295,10 @@
         </div>
       </div>
 
-      <!-- CALCULADORA EN VIVO -->
+      <!-- CALCULADORA + FORMULARIO DE PAGO -->
       <aside class="calc-card" id="cotizar">
-        <h2>Calculadora de KKs</h2>
-        <p class="calc-sub">Elige servidor, cantidad y método de pago.</p>
+        <h2>Calculadora y datos de pago</h2>
+        <p class="calc-sub">Elige servidor, cantidad, método y personaje.</p>
 
         <div class="server-tabs" role="tablist">
           <button class="tab-btn active" type="button" onclick="selectServer('genesis', this)">Génesis</button>
@@ -292,18 +317,33 @@
           <label for="payment"><span>Método de pago</span></label>
           <select id="payment" onchange="updateCalc()">
             <option value="Usdt / Binance">Usdt / Binance</option>
+            <option value="Paypal">Paypal</option>
             <option value="Pago Movil">Pago Movil</option>
             <option value="BS">BS</option>
             <option value="Nequi">Nequi</option>
             <option value="Zinli">Zinli</option>
             <option value="Wester">Wester</option>
-            <option value="Paypal">Paypal</option>
           </select>
         </div>
 
-        <div class="field">
+        <!-- PANEL DINÁMICO DE DATOS DE PAGO -->
+        <div class="payment-box" id="payment-box">
+          <div class="payment-box-head">
+            <span class="payment-box-title" id="payment-title">Datos Usdt / Binance</span>
+            <button type="button" class="copy-mini" id="copy-account-btn" onclick="copyPaymentAccount()">Copiar dato</button>
+          </div>
+          <div class="payment-detail mono" id="payment-account">osneyblogs@gmail.com</div>
+          <div class="payment-note" id="payment-note">Envía el pago exacto en USDT y reporta la referencia en el chat.</div>
+        </div>
+
+        <div class="field" style="margin-top: 12px;">
           <label for="charName"><span>Nombre de tu personaje en juego</span></label>
           <input type="text" id="charName" placeholder="Ej: TuNick" oninput="updateCalc()" />
+        </div>
+
+        <div class="field">
+          <label for="refCode"><span>Referencia o comprobante (opcional)</span></label>
+          <input type="text" id="refCode" placeholder="Ej: ID de transacción o correo emisor" oninput="updateCalc()" />
         </div>
 
         <div class="calc-result">
@@ -386,17 +426,17 @@
       <div class="grid-3">
         <div class="card">
           <div class="step-num">1</div>
-          <h3>Cotiza tu pedido</h3>
+          <h3>Cotiza y elige método</h3>
           <p style="color: var(--text-muted); font-size: 0.9rem; margin-top: 6px;">
-            Elige Génesis o Némesis, la cantidad de KKs y tu método de pago preferido.
+            Elige Génesis o Némesis, la cantidad de KKs y revisa el correo o instrucción del método.
           </p>
         </div>
 
         <div class="card">
           <div class="step-num">2</div>
-          <h3>Confirma y paga</h3>
+          <h3>Paga y reporta</h3>
           <p style="color: var(--text-muted); font-size: 0.9rem; margin-top: 6px;">
-            Pincha en WhatsApp o Facebook para enviarme tu pedido y confirmar los datos de pago.
+            Realiza el pago, anota tu referencia y abre WhatsApp o Facebook con el pedido armado.
           </p>
         </div>
 
@@ -441,6 +481,44 @@
       genesis: { name: 'Génesis', pricePerKK: 15.00 },
       nemesis: { name: 'Némesis', pricePerKK: 15.00 }
     };
+
+    const PAYMENT_INFO = {
+      'Usdt / Binance': {
+        account: 'osneyblogs@gmail.com',
+        copyable: true,
+        note: 'Envía el pago exacto en USDT y reporta la referencia en el chat.'
+      },
+      'Paypal': {
+        account: 'osneyfv@gmail.com',
+        copyable: true,
+        note: 'Indica el correo emisor o captura para validar el pago antes de entregar.'
+      },
+      'Pago Movil': {
+        account: 'Solicitar datos por chat',
+        copyable: false,
+        note: 'Pide los datos vigentes de Pago Móvil en WhatsApp o Facebook.'
+      },
+      'BS': {
+        account: 'Solicitar datos por chat',
+        copyable: false,
+        note: 'Confirma el monto en Bs. y solicita los datos de transferencia en el chat.'
+      },
+      'Nequi': {
+        account: 'Solicitar datos por chat',
+        copyable: false,
+        note: 'Coordina la cuenta Nequi directamente por mensaje.'
+      },
+      'Zinli': {
+        account: 'Solicitar datos por chat',
+        copyable: false,
+        note: 'Coordina el correo/cuenta Zinli directamente por mensaje.'
+      },
+      'Wester': {
+        account: 'Solicitar datos por chat',
+        copyable: false,
+        note: 'Coordina los datos de envío por Western Union en el chat.'
+      }
+    };
     // =========================================================================
 
     let currentServer = 'genesis';
@@ -456,7 +534,9 @@
       const qty = Math.max(1, Number(document.getElementById('amount').value) || 1);
       const payment = document.getElementById('payment').value;
       const charName = document.getElementById('charName').value.trim() || 'Por indicar';
+      const refCode = document.getElementById('refCode').value.trim() || 'Pendiente de adjuntar';
       const info = RATES[currentServer];
+      const payMeta = PAYMENT_INFO[payment];
       const totalUsdt = qty * info.pricePerKK;
       const totalBs = totalUsdt * TASA_BS_POR_USDT;
 
@@ -466,7 +546,8 @@
         `Cantidad: ${qty} KK\n` +
         `Total: ${totalUsdt.toFixed(2)} USDT\n` +
         `Equivalente en Bs: ${formatBs(totalBs)} Bs. (Tasa: ${TASA_BS_POR_USDT.toFixed(2)})\n` +
-        `Método de pago: ${payment}\n` +
+        `Método de pago: ${payment} (${payMeta.account})\n` +
+        `Referencia / comprobante: ${refCode}\n` +
         `Personaje: ${charName}\n` +
         `Entrega: inmediata tras validar el pago.`
       );
@@ -481,7 +562,9 @@
 
     function updateCalc() {
       const qty = Math.max(1, Number(document.getElementById('amount').value) || 1);
+      const payment = document.getElementById('payment').value;
       const info = RATES[currentServer];
+      const payMeta = PAYMENT_INFO[payment];
       const totalUsdt = qty * info.pricePerKK;
       const totalBs = totalUsdt * TASA_BS_POR_USDT;
 
@@ -491,6 +574,12 @@
       document.getElementById('total-usdt').textContent = `${totalUsdt.toFixed(2)} USDT`;
       document.getElementById('total-bs').textContent = `≈ ${formatBs(totalBs)} Bs.`;
 
+      document.getElementById('payment-title').textContent = `Datos ${payment}`;
+      document.getElementById('payment-account').textContent = payMeta.account;
+      document.getElementById('payment-note').textContent = payMeta.note;
+      const copyBtn = document.getElementById('copy-account-btn');
+      copyBtn.style.display = payMeta.copyable ? 'inline-block' : 'none';
+
       document.getElementById('card-price-genesis').innerHTML = `${RATES.genesis.pricePerKK.toFixed(2)} <span>USDT / 1 KK</span>`;
       document.getElementById('card-bs-genesis').textContent = `≈ ${formatBs(RATES.genesis.pricePerKK * TASA_BS_POR_USDT)} Bs.`;
       document.getElementById('card-price-nemesis').innerHTML = `${RATES.nemesis.pricePerKK.toFixed(2)} <span>USDT / 1 KK</span>`;
@@ -499,6 +588,16 @@
       const message = buildOrderMessage();
       document.getElementById('ws-link').href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
       document.getElementById('fb-link').href = `https://m.me/${FACEBOOK_USER}`;
+    }
+
+    function copyPaymentAccount() {
+      const payment = document.getElementById('payment').value;
+      const account = PAYMENT_INFO[payment].account;
+      navigator.clipboard.writeText(account).then(() => {
+        document.getElementById('copy-feedback').textContent = `Copiado: ${account}`;
+      }).catch(() => {
+        document.getElementById('copy-feedback').textContent = account;
+      });
     }
 
     function copyOrder() {
