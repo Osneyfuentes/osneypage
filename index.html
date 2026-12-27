@@ -1,217 +1,699 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>OSNEYDEV | Automation & Infrastructure</title>
-    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;700&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --neon-blue: #00d4ff;
-            --dark-bg: #050505;
-            --panel-bg: #0a0a0a;
-            --border-color: #222;
-            --text-main: #e0e0e0;
-            --text-dim: #888;
-            --danger: #ff3e3e;
-        }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OSNEYDEV | Venta de KKs - Minibia Génesis & Némesis</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fira+Code:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-main: #070b12;
+      --bg-surface: #0f1623;
+      --bg-surface-2: #151f30;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-accent: rgba(0, 212, 255, 0.4);
+      --accent: #00d4ff;
+      --accent-soft: rgba(0, 212, 255, 0.12);
+      --gold: #f5b942;
+      --gold-soft: rgba(245, 185, 66, 0.12);
+      --green: #22c55e;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --radius: 16px;
+      --radius-sm: 10px;
+    }
 
-        body {
-            background-color: var(--dark-bg);
-            color: var(--text-main);
-            font-family: 'Fira Code', monospace;
-            margin: 0; padding: 20px;
-            display: flex; justify-content: center;
-        }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-        /* Scanline CRT Effect */
-        body::before {
-            content: ""; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.1) 50%),
-                        linear-gradient(90deg, rgba(255, 0, 0, 0.03), rgba(0, 255, 0, 0.01), rgba(0, 0, 255, 0.03));
-            background-size: 100% 3px, 3px 100%; pointer-events: none; z-index: 1000;
-        }
+    html {
+      scroll-behavior: smooth;
+    }
 
-        .container {
-            max-width: 1000px; width: 100%;
-            background: var(--panel-bg);
-            border: 1px solid var(--border-color);
-            padding: 40px; box-shadow: 0 0 40px rgba(0,0,0,0.5);
-        }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background:
+        radial-gradient(circle at 15% 10%, rgba(0, 212, 255, 0.12), transparent 35%),
+        radial-gradient(circle at 85% 15%, rgba(245, 185, 66, 0.10), transparent 35%),
+        var(--bg-main);
+      color: var(--text-main);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
 
-        /* HEADER */
-        .header {
-            border-bottom: 2px solid var(--neon-blue);
-            padding-bottom: 20px; margin-bottom: 30px;
-            display: flex; justify-content: space-between; align-items: flex-end;
-        }
+    .mono {
+      font-family: 'Fira Code', monospace;
+    }
 
-        .header h1 { margin: 0; font-size: 2.5em; letter-spacing: -1px; color: var(--neon-blue); }
-        .status-light { font-size: 0.8em; color: var(--neon-blue); animation: blink 1.5s infinite; }
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
 
-        @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+    /* NAVBAR */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(14px);
+      background: rgba(7, 11, 18, 0.82);
+      border-bottom: 1px solid var(--border);
+    }
 
-        /* GRID SISTEMAS */
-        .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 70px;
+      gap: 16px;
+    }
 
-        .card {
-            border: 1px solid var(--border-color);
-            background: rgba(255,255,255,0.01);
-            padding: 25px; cursor: pointer; transition: 0.3s;
-        }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.15rem;
+      letter-spacing: -0.02em;
+      text-decoration: none;
+      color: var(--text-main);
+    }
 
-        .card:hover {
-            border-color: var(--neon-blue);
-            background: rgba(0, 212, 255, 0.03);
-            transform: translateY(-2px);
-        }
+    .brand span {
+      color: var(--accent);
+    }
 
-        .card h2 { margin: 0 0 10px 0; font-size: 0.9em; color: var(--neon-blue); text-transform: uppercase; }
-        .card p { font-size: 0.8em; color: var(--text-dim); margin: 0; }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(34, 197, 94, 0.12);
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      color: #86efac;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
 
-        /* SECCIÓN DE JUEGOS */
-        .games-section {
-            margin-top: 40px; border-top: 1px solid var(--border-color); padding-top: 30px;
-        }
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 10px var(--green);
+      animation: pulse 1.8s infinite;
+    }
 
-        .game-tag {
-            display: inline-block; padding: 4px 10px; font-size: 0.7em;
-            background: var(--border-color); color: var(--neon-blue);
-            margin-right: 10px; margin-bottom: 10px; border-radius: 3px;
-        }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.9); }
+    }
 
-        /* MODAL / INFO PANEL */
-        #info-panel {
-            display: none; position: fixed; top: 50%; left: 50%;
-            transform: translate(-50%, -50%);
-            width: 90%; max-width: 650px;
-            background: #0d0d0d; border: 1px solid var(--neon-blue);
-            padding: 40px; z-index: 2000; box-shadow: 0 0 100px rgba(0,0,0,0.9);
-        }
+    /* HERO */
+    .hero {
+      padding: 64px 0 40px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 32px;
+      align-items: center;
+    }
 
-        .overlay {
-            display: none; position: fixed; top: 0; left: 0;
-            width: 100%; height: 100%; background: rgba(0,0,0,0.9); z-index: 1500;
-        }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+      background: var(--gold-soft);
+      border: 1px solid rgba(245, 185, 66, 0.3);
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
 
-        .close-btn { color: var(--danger); cursor: pointer; float: right; font-weight: bold; }
+    h1 {
+      font-size: clamp(2.1rem, 4.2vw, 3.2rem);
+      line-height: 1.12;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin-bottom: 16px;
+    }
 
-        .tech-list { margin-top: 20px; font-size: 0.8em; color: var(--neon-blue); list-style: none; padding: 0; }
-        .tech-list li::before { content: "> "; }
+    h1 .highlight {
+      color: var(--accent);
+    }
 
-        footer {
-            margin-top: 50px; border-top: 1px solid var(--border-color);
-            padding-top: 20px; text-align: center; font-size: 0.7em; color: #444;
-        }
-    </style>
+    h1 .gold {
+      color: var(--gold);
+    }
+
+    .hero p {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      max-width: 540px;
+      margin-bottom: 26px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 22px;
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: 0.2s ease;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #031018;
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      background: var(--bg-surface);
+      color: var(--text-main);
+      border-color: var(--border);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--border-accent);
+      background: var(--bg-surface-2);
+    }
+
+    /* CALCULATOR CARD */
+    .calc-card {
+      background: linear-gradient(180deg, var(--bg-surface) 0%, #0b111c 100%);
+      border: 1px solid var(--border-accent);
+      border-radius: var(--radius);
+      padding: 26px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+
+    .calc-card h2 {
+      font-size: 1.15rem;
+      margin-bottom: 4px;
+    }
+
+    .calc-sub {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+
+    .server-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      background: var(--bg-main);
+      padding: 5px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      margin-bottom: 18px;
+    }
+
+    .tab-btn {
+      padding: 10px;
+      border: none;
+      border-radius: 8px;
+      background: transparent;
+      color: var(--text-muted);
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .tab-btn.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid var(--border-accent);
+    }
+
+    .field {
+      margin-bottom: 14px;
+    }
+
+    .field label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .field input,
+    .field select {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-main);
+      color: var(--text-main);
+      font-size: 1rem;
+      font-family: inherit;
+      outline: none;
+    }
+
+    .field input:focus,
+    .field select:focus {
+      border-color: var(--accent);
+    }
+
+    .calc-result {
+      margin-top: 16px;
+      padding: 16px;
+      border-radius: 12px;
+      background: rgba(245, 185, 66, 0.08);
+      border: 1px solid rgba(245, 185, 66, 0.28);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .calc-result small {
+      color: var(--text-muted);
+      display: block;
+      font-size: 0.78rem;
+    }
+
+    .calc-total {
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: var(--gold);
+    }
+
+    .full-btn {
+      width: 100%;
+      margin-top: 14px;
+    }
+
+    /* SECTIONS */
+    section {
+      padding: 44px 0;
+    }
+
+    .section-head {
+      margin-bottom: 24px;
+    }
+
+    .section-head h2 {
+      font-size: 1.65rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+    }
+
+    .section-head p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      transition: 0.25s ease;
+    }
+
+    .card:hover {
+      border-color: var(--border-accent);
+      transform: translateY(-2px);
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .tag-blue {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .tag-gold {
+      background: var(--gold-soft);
+      color: var(--gold);
+    }
+
+    .tag-green {
+      background: rgba(34, 197, 94, 0.14);
+      color: #86efac;
+    }
+
+    .price-big {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--text-main);
+      margin: 8px 0 12px;
+    }
+
+    .price-big span {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .list {
+      list-style: none;
+      display: grid;
+      gap: 8px;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    .list li::before {
+      content: "✓ ";
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    /* STEPS */
+    .step-num {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 12px;
+    }
+
+    /* PAYMENT PILLS */
+    .payments {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .pay-pill {
+      padding: 10px 16px;
+      border-radius: 12px;
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border);
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: var(--text-main);
+    }
+
+    /* FOOTER */
+    footer {
+      margin-top: 32px;
+      padding: 28px 0 42px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+
+    @media (max-width: 860px) {
+      .hero,
+      .grid-2,
+      .grid-3 {
+        grid-template-columns: 1fr;
+      }
+      .hero {
+        padding-top: 40px;
+      }
+    }
+  </style>
 </head>
 <body>
 
-<div class="overlay" id="overlay" onclick="closeInfo()"></div>
+  <header>
+    <div class="container nav">
+      <a href="#" class="brand">OSNEY<span>DEV</span></a>
+      <div class="status-pill">
+        <span class="dot"></span>
+        Stock Disponible · Atención Rápida
+      </div>
+    </div>
+  </header>
 
-<div class="container">
-    <header class="header">
-        <div>
-            <h1>OSNEYDEV_</h1>
-            <p style="margin: 5px 0 0; font-size: 0.8em; color: var(--text-dim);">SYSTEM ARCHITECT & AUTOMATION SPECIALIST</p>
+  <main class="container">
+    <!-- HERO + CALCULADORA -->
+    <div class="hero">
+      <div>
+        <div class="badge">Minibia · Génesis &amp; Némesis</div>
+        <h1>
+          Venta de <span class="gold">KKs</span> rápida, segura y al mejor precio en
+          <span class="highlight">Minibia</span>
+        </h1>
+        <p>
+          Entrega inmediata dentro del juego en los servidores <strong>Génesis</strong> y
+          <strong>Némesis</strong>. Trato directo, sin intermediarios y con cotización
+          transparente en tiempo real.
+        </p>
+        <div class="hero-actions">
+          <a href="#precios" class="btn btn-primary">Ver servidores y precios</a>
+          <a href="#como-comprar" class="btn btn-outline">¿Cómo comprar?</a>
         </div>
-        <div class="status-light">● SYSTEM_ACTIVE</div>
-    </header>
+      </div>
 
-    <div class="grid">
-        <div class="card" onclick="showInfo('recoleccion')">
-            <h2>Gestión de Recursos</h2>
-            <p>Automatización de ciclos de recolección y logística de inventario en entornos competitivos.</p>
+      <!-- CALCULADORA EN VIVO -->
+      <aside class="calc-card" id="cotizar">
+        <h2>Calculadora de KKs</h2>
+        <p class="calc-sub">Elige el servidor y la cantidad para generar tu pedido.</p>
+
+        <div class="server-tabs" role="tablist">
+          <button class="tab-btn active" type="button" onclick="selectServer('genesis', this)">Génesis</button>
+          <button class="tab-btn" type="button" onclick="selectServer('nemesis', this)">Némesis</button>
         </div>
-        <div class="card" onclick="showInfo('monitor')">
-            <h2>Infraestructura Remota</h2>
-            <p>Monitoreo centralizado de estaciones de trabajo con alertas vía protocolos externos.</p>
+
+        <div class="field">
+          <label for="amount">
+            <span>Cantidad (KKs)</span>
+            <span class="mono" id="rate-label">$1.00 / 1 KK</span>
+          </label>
+          <input type="number" id="amount" min="1" step="1" value="10" oninput="updateCalc()" />
         </div>
-        <div class="card" onclick="showInfo('ghost')">
-            <h2>Transmisión Fantasma</h2>
-            <p>Captura y envío de telemetría visual sin impacto en el rendimiento de la interfaz.</p>
+
+        <div class="field">
+          <label for="payment"><span>Método de pago</span></label>
+          <select id="payment" onchange="updateCalc()">
+            <option value="Binance Pay (USDT)">Binance Pay (USDT)</option>
+            <option value="Pago Móvil (BS)">Pago Móvil (BS)</option>
+            <option value="Zinli / Wally">Zinli / Wally</option>
+            <option value="Transferencia / Otro">Transferencia / Otro</option>
+          </select>
         </div>
-        <div class="card" onclick="showInfo('isolation')">
-            <h2>Aislamiento de Entorno</h2>
-            <p>Ejecución paralela de múltiples instancias mediante técnicas de segmentación lógica.</p>
+
+        <div class="field">
+          <label for="charName"><span>Nombre de tu personaje en juego</span></label>
+          <input type="text" id="charName" placeholder="Ej: TuNick" />
         </div>
+
+        <div class="calc-result">
+          <div>
+            <small>Total estimado</small>
+            <span class="mono" id="summary-server" style="font-size: 0.85rem; color: var(--text-main);">Minibia · Génesis</span>
+          </div>
+          <div class="calc-total mono" id="total-price">$10.00</div>
+        </div>
+
+        <button class="btn btn-primary full-btn" type="button" onclick="sendOrder()">
+          Copiar pedido y contactar
+        </button>
+        <p id="copy-feedback" style="text-align:center; font-size:0.78rem; color:#86efac; margin-top:8px; min-height:18px;"></p>
+      </aside>
     </div>
 
-    <section class="games-section">
-        <h2 style="font-size: 1.1em; color: var(--text-main); margin-bottom: 20px;">ECOSISTEMAS DE OPERACIÓN</h2>
-        
-        <div>
-            <span class="game-tag">DOFUS RETRO</span>
-            <span class="game-tag">DOFUS 3 (UNITY)</span>
-            <span class="game-tag">WINDOWS WIN32 ENV</span>
-            <span class="game-tag">TELEGRAM API</span>
+    <!-- SERVIDORES Y PRECIOS -->
+    <section id="precios">
+      <div class="section-head">
+        <h2>Servidores disponibles</h2>
+        <p>Ajusta tus tasas de venta en el script cuando cambie el mercado.</p>
+      </div>
+
+      <div class="grid-2">
+        <article class="card">
+          <div class="card-top">
+            <span class="tag tag-blue">Servidor Activo</span>
+            <span class="tag tag-green">Entrega 5-15 min</span>
+          </div>
+          <h3>Minibia — Génesis</h3>
+          <div class="price-big mono">$1.00 <span>/ 1 KK</span></div>
+          <ul class="list">
+            <li>Entrega directa cara a cara o por banco/correo.</li>
+            <li>Descuentos disponibles por compras al mayor.</li>
+            <li>Verificación de stock al instante antes de pagar.</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <span class="tag tag-gold">Servidor Activo</span>
+            <span class="tag tag-green">Entrega 5-15 min</span>
+          </div>
+          <h3>Minibia — Némesis</h3>
+          <div class="price-big mono">$1.00 <span>/ 1 KK</span></div>
+          <ul class="list">
+            <li>Entrega segura en ciudad principal o punto acordado.</li>
+            <li>Stock actualizado diariamente para pedidos grandes o pequeños.</li>
+            <li>Confirmación inmediata con captura de entrega.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- COMO COMPRAR -->
+    <section id="como-comprar">
+      <div class="section-head">
+        <h2>Proceso de compra</h2>
+        <p>Tres pasos simples para recibir tus KKs sin complicaciones.</p>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <div class="step-num">1</div>
+          <h3>Cotiza tu pedido</h3>
+          <p style="color: var(--text-muted); font-size: 0.9rem; margin-top: 6px;">
+            Selecciona Génesis o Némesis en la calculadora, indica cuántas KKs necesitas y tu método de pago.
+          </p>
         </div>
 
-        <p style="font-size: 0.85em; color: var(--text-dim); line-height: 1.6; margin-top: 20px;">
-            Especialista en la creación de herramientas de soporte para el ecosistema de **Dofus**. 
-            Desde la arquitectura clásica de la versión **Retro** hasta la transición tecnológica a **Unity (Dofus 3)**, 
-            mis sistemas se adaptan a cambios de motor gráfico manteniendo la integridad y seguridad de la cuenta.
-        </p>
+        <div class="card">
+          <div class="step-num">2</div>
+          <h3>Confirma stock y paga</h3>
+          <p style="color: var(--text-muted); font-size: 0.9rem; margin-top: 6px;">
+            Envía el mensaje con tu pedido para confirmarte disponibilidad y datos exactos de pago.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="step-num">3</div>
+          <h3>Recibe tus KKs</h3>
+          <p style="color: var(--text-muted); font-size: 0.9rem; margin-top: 6px;">
+            Una vez verificado el pago, coordinamos la entrega en el juego al personaje que indicaste.
+          </p>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top: 20px;">
+        <h3>Métodos de pago aceptados</h3>
+        <div class="payments">
+          <span class="pay-pill">Binance Pay (USDT)</span>
+          <span class="pay-pill">Pago Móvil (BS)</span>
+          <span class="pay-pill">Zinli / Wally</span>
+          <span class="pay-pill">Transferencia</span>
+        </div>
+      </div>
     </section>
 
     <footer>
-        OSNEYDEV SECURITY OPS // CABIMAS, VENEZUELA // 2026
+      <div>© 2026 <strong style="color: var(--text-main);">OSNEYDEV</strong> · Comercio directo Minibia (Génesis &amp; Némesis)</div>
+      <div class="mono" style="color: var(--accent);">Cabimas, Venezuela</div>
     </footer>
-</div>
+  </main>
 
-<div id="info-panel">
-    <span class="close-btn" onclick="closeInfo()">[ CERRAR ]</span>
-    <h3 id="modal-title" style="color: var(--neon-blue); margin-top: 0; text-transform: uppercase;"></h3>
-    <p id="modal-content" style="font-size: 0.9em; line-height: 1.6; color: #aaa;"></p>
-    <ul id="modal-tech" class="tech-list"></ul>
-</div>
-
-<script>
-    const db = {
-        'recoleccion': {
-            title: 'Optimización de Farmeo y Recolección',
-            content: 'Desarrollo de algoritmos de navegación para zonas de alta densidad en Dofus Retro y Dofus 3. El sistema gestiona automáticamente el reconocimiento de recursos, combate defensivo y retorno a puntos de almacenamiento, garantizando un flujo operativo de 24 horas.',
-            tech: ['Pathfinding de mapas optimizado', 'Detección de protectores de recursos', 'Gestión inteligente de inventario (Pods)']
-        },
-        'monitor': {
-            title: 'Red de Monitoreo de Computadores',
-            content: 'Arquitectura de supervisión remota que permite controlar el estado de múltiples máquinas de forma simultánea. Centraliza logs de error y estados de ejecución, enviando notificaciones instantáneas para minimizar el tiempo de inactividad.',
-            tech: ['Integración con mensajería cifrada', 'Reportes de hardware en tiempo real', 'Protocolos de recuperación automática']
-        },
-        'ghost': {
-            title: 'Modo Fantasma: Telemetría Visual',
-            content: 'Tecnología de captura de imagen y video de baja latencia que opera en segundo plano. Permite la supervisión constante de lo que ocurre en pantalla sin interferir con la interacción del sistema operativo, ideal para monitoreo de seguridad y auditoría.',
-            tech: ['Captura no intrusiva', 'Compresión de video para transmisión', 'Cero rastro en interfaz de usuario']
-        },
-        'isolation': {
-            title: 'Aislamiento y Multi-instancia',
-            content: 'Configuración de entornos protegidos para la ejecución de múltiples aplicaciones de forma independiente en un solo equipo. Mediante el manejo de identidades aisladas, el sistema previene cruces de información y optimiza el uso de CPU/RAM.',
-            tech: ['Gestión de instancias independientes', 'Aislamiento de registros de sistema', 'Optimización de recursos compartidos']
-        }
+  <script>
+    // Ajusta aquí tus precios por 1 KK en USD
+    const RATES = {
+      genesis: { name: 'Génesis', pricePerKK: 1.00 },
+      nemesis: { name: 'Némesis', pricePerKK: 1.00 }
     };
 
-    function showInfo(id) {
-        const item = db[id];
-        document.getElementById('modal-title').innerText = item.title;
-        document.getElementById('modal-content').innerText = item.content;
-        
-        const list = document.getElementById('modal-tech');
-        list.innerHTML = '';
-        item.tech.forEach(t => {
-            const li = document.createElement('li');
-            li.innerText = t;
-            list.appendChild(li);
-        });
+    let currentServer = 'genesis';
 
-        document.getElementById('info-panel').style.display = 'block';
-        document.getElementById('overlay').style.display = 'block';
+    function selectServer(server, btn) {
+      currentServer = server;
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      updateCalc();
     }
 
-    function closeInfo() {
-        document.getElementById('info-panel').style.display = 'none';
-        document.getElementById('overlay').style.display = 'none';
-    }
-</script>
+    function updateCalc() {
+      const qty = Math.max(1, Number(document.getElementById('amount').value) || 0);
+      const info = RATES[currentServer];
+      const total = qty * info.pricePerKK;
 
+      document.getElementById('rate-label').textContent = `$${info.pricePerKK.toFixed(2)} / 1 KK`;
+      document.getElementById('summary-server').textContent = `Minibia · ${info.name}`;
+      document.getElementById('total-price').textContent = `$${total.toFixed(2)}`;
+    }
+
+    function sendOrder() {
+      const qty = Math.max(1, Number(document.getElementById('amount').value) || 1);
+      const payment = document.getElementById('payment').value;
+      const charName = document.getElementById('charName').value.trim() || 'Por indicar';
+      const info = RATES[currentServer];
+      const total = (qty * info.pricePerKK).toFixed(2);
+
+      const message =
+        `Hola, quiero comprar KKs en Minibia\n` +
+        `Servidor: ${info.name}\n` +
+        `Cantidad: ${qty} KK\n` +
+        `Total estimado: $${total}\n` +
+        `Pago: ${payment}\n` +
+        `Personaje: ${charName}`;
+
+      navigator.clipboard.writeText(message).then(() => {
+        document.getElementById('copy-feedback').textContent =
+          'Pedido copiado al portapapeles. Pégalo en WhatsApp, Telegram o Discord.';
+      }).catch(() => {
+        document.getElementById('copy-feedback').textContent = message;
+      });
+    }
+
+    updateCalc();
+  </script>
 </body>
 </html>
