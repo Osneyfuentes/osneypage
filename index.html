@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>OSNEYDEV | Minibia KKs Store — Genesis &amp; Nemesis</title>
-  <meta name="description" content="Direct Minibia KKs cart for Genesis and Nemesis at 15 USDT/KK. Instant delivery after payment verification." />
+  <meta name="description" content="Direct Minibia KKs calculator for Genesis and Nemesis at 15 USDT/KK. Instant delivery after payment verification." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fira+Code:wght@400;600&display=swap" rel="stylesheet" />
@@ -22,7 +22,6 @@
       --green: #22c55e;
       --ws: #25d366;
       --fb: #1877f2;
-      --danger: #f87171;
       --text: #f8fafc;
       --muted: #94a3b8;
       --r: 16px;
@@ -39,12 +38,10 @@
         var(--bg);
       color: var(--text);
       min-height: 100vh;
-      padding-bottom: 92px;
     }
     .mono { font-family: 'Fira Code', monospace; }
     .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
 
-    /* Topbar */
     header {
       position: sticky; top: 0; z-index: 60;
       backdrop-filter: blur(14px);
@@ -56,6 +53,13 @@
     .brand span { color: var(--accent); }
     .nav-actions { display: flex; align-items: center; gap: 10px; }
 
+    .status-pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 12px; border-radius: 999px; font-size: 0.78rem; font-weight: 700;
+      background: rgba(34, 197, 94, 0.14); color: #86efac; border: 1px solid rgba(34, 197, 94, 0.35);
+    }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); }
+
     .lang { display: inline-flex; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; background: var(--surface); }
     .lang button {
       border: 0; background: transparent; color: var(--muted);
@@ -63,135 +67,64 @@
     }
     .lang button.active { background: var(--accent-bg); color: var(--accent); }
 
-    .cart-trigger {
-      display: inline-flex; align-items: center; gap: 8px;
-      padding: 9px 14px; border-radius: 11px;
-      border: 1px solid var(--border-hi); background: var(--accent-bg);
-      color: var(--text); font-weight: 700; font-size: 0.88rem; cursor: pointer;
+    .hero {
+      padding: 44px 0 28px;
+      display: grid; grid-template-columns: 1.05fr 0.95fr;
+      gap: 28px; align-items: start;
     }
-    .cart-badge {
-      background: var(--gold); color: #161003;
-      border-radius: 999px; padding: 1px 8px; font-size: 0.76rem; font-weight: 800;
-    }
-
-    /* Hero */
-    .hero { padding: 56px 0 32px; }
-    .pill {
-      display: inline-flex; align-items: center; gap: 8px;
-      padding: 6px 13px; border-radius: 999px; font-size: 0.78rem; font-weight: 700;
-      background: rgba(34, 197, 94, 0.14); color: #86efac; border: 1px solid rgba(34, 197, 94, 0.35);
-      margin-bottom: 16px;
-    }
-    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); }
-    h1 { font-size: clamp(2.1rem, 4.4vw, 3.3rem); line-height: 1.08; font-weight: 800; letter-spacing: -0.03em; max-width: 780px; }
+    h1 { font-size: clamp(2rem, 4vw, 3.1rem); line-height: 1.1; font-weight: 800; letter-spacing: -0.03em; margin: 12px 0 14px; }
     h1 .gold { color: var(--gold); }
     h1 .accent { color: var(--accent); }
-    .hero-sub { color: var(--muted); font-size: 1.04rem; max-width: 640px; margin: 14px 0 22px; }
-    .meta-row { display: flex; flex-wrap: wrap; gap: 10px; font-size: 0.84rem; }
+    .hero-sub { color: var(--muted); font-size: 1rem; margin-bottom: 18px; max-width: 540px; }
+    .meta-row { display: flex; flex-wrap: wrap; gap: 10px; font-size: 0.84rem; margin-bottom: 18px; }
     .meta-item { background: var(--surface); border: 1px solid var(--border); padding: 8px 13px; border-radius: 10px; color: var(--text); }
     .meta-item a { color: var(--accent); text-decoration: none; font-weight: 600; }
 
-    /* Cards */
-    section { padding: 28px 0; }
-    .sec-title { font-size: 1.5rem; font-weight: 800; margin-bottom: 6px; }
-    .sec-sub { color: var(--muted); font-size: 0.94rem; margin-bottom: 18px; }
-    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
-    .card {
+    .pay-panel {
       background: var(--surface); border: 1px solid var(--border);
-      border-radius: var(--r); padding: 24px; display: flex; flex-direction: column; gap: 14px;
+      border-radius: var(--r); padding: 18px 20px;
     }
-    .card-top { display: flex; justify-content: space-between; align-items: center; }
-    .tag { font-size: 0.72rem; font-weight: 800; text-transform: uppercase; padding: 4px 10px; border-radius: 999px; }
-    .tag-blue { background: var(--accent-bg); color: var(--accent); }
-    .tag-gold { background: var(--gold-bg); color: var(--gold); }
-    .tag-ok { background: rgba(34, 197, 94, 0.14); color: #86efac; }
-    .price { font-size: 2rem; font-weight: 800; }
-    .price span { font-size: 0.9rem; color: var(--muted); font-weight: 500; }
-    .price-ves { color: var(--gold); font-size: 0.88rem; }
+    .pay-panel h2 { font-size: 1rem; font-weight: 800; margin-bottom: 10px; }
+    .pay-grid { display: flex; flex-wrap: wrap; gap: 8px; }
+    .pay-chip { padding: 8px 12px; border-radius: 10px; background: var(--surface-2); border: 1px solid var(--border); font-size: 0.82rem; font-weight: 600; }
 
-    .quick-row { display: flex; gap: 8px; flex-wrap: wrap; }
+    .calc-card {
+      background: linear-gradient(180deg, var(--surface) 0%, #0b111c 100%);
+      border: 1px solid var(--border-hi); border-radius: var(--r);
+      padding: 24px; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+    .calc-card h2 { font-size: 1.2rem; font-weight: 800; margin-bottom: 4px; }
+    .calc-sub { font-size: 0.85rem; color: var(--muted); margin-bottom: 14px; }
+
+    .server-tabs {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+      background: var(--bg); padding: 5px; border-radius: 12px;
+      border: 1px solid var(--border); margin-bottom: 14px;
+    }
+    .tab-btn {
+      padding: 10px; border: 0; border-radius: 8px; background: transparent;
+      color: var(--muted); font-weight: 700; font-size: 0.9rem; cursor: pointer;
+    }
+    .tab-btn.active { background: var(--accent-bg); color: var(--accent); border: 1px solid var(--border-hi); }
+
+    .field { margin-bottom: 11px; }
+    .field label { display: flex; justify-content: space-between; font-size: 0.8rem; color: var(--muted); margin-bottom: 5px; }
+    .field input, .field select {
+      width: 100%; padding: 10px 13px; border-radius: var(--r-sm);
+      border: 1px solid var(--border); background: var(--bg); color: var(--text); font-size: 0.95rem; outline: none;
+    }
+    .field input:focus, .field select:focus { border-color: var(--accent); }
+
+    .quick-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
     .chip-btn {
-      padding: 7px 12px; border-radius: 9px; border: 1px solid var(--border);
-      background: var(--surface-2); color: var(--text); font-weight: 700; font-size: 0.82rem; cursor: pointer;
+      padding: 6px 11px; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--surface-2); color: var(--text); font-weight: 700; font-size: 0.8rem; cursor: pointer;
     }
     .chip-btn:hover { border-color: var(--border-hi); color: var(--accent); }
 
-    .add-box { display: flex; gap: 10px; margin-top: auto; }
-    .add-box input {
-      width: 96px; padding: 11px 12px; border-radius: var(--r-sm);
-      border: 1px solid var(--border); background: var(--bg); color: var(--text); font-size: 0.95rem;
-    }
-    .btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-      padding: 12px 18px; border-radius: var(--r-sm); border: 1px solid transparent;
-      font-weight: 700; font-size: 0.9rem; text-decoration: none; cursor: pointer; transition: 0.18s;
-    }
-    .btn-primary { background: var(--accent); color: #04121a; flex: 1; }
-    .btn-primary:hover { filter: brightness(1.08); }
-    .btn-ws { background: var(--ws); color: #052210; }
-    .btn-fb { background: var(--fb); color: #fff; }
-    .btn-ghost { background: var(--surface-2); color: var(--text); border-color: var(--border); }
-    .btn-disabled { opacity: 0.45; pointer-events: none; }
-
-    /* Payment methods strip */
-    .pay-grid { display: flex; flex-wrap: wrap; gap: 10px; }
-    .pay-chip { padding: 9px 14px; border-radius: 10px; background: var(--surface-2); border: 1px solid var(--border); font-size: 0.88rem; font-weight: 600; }
-
-    /* Floating bar */
-    .sticky-bar {
-      position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%);
-      z-index: 50; width: min(680px, calc(100% - 24px));
-      background: rgba(14, 21, 34, 0.96); backdrop-filter: blur(14px);
-      border: 1px solid var(--border-hi); border-radius: 16px;
-      padding: 12px 18px; display: flex; align-items: center; justify-content: space-between; gap: 14px;
-      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.55);
-    }
-    .sticky-bar strong { display: block; font-size: 0.98rem; color: var(--gold); }
-    .sticky-bar small { color: var(--muted); font-size: 0.78rem; }
-
-    /* Drawer */
-    .backdrop {
-      position: fixed; inset: 0; background: rgba(0, 0, 0, 0.65);
-      z-index: 80; display: none;
-    }
-    .backdrop.open { display: block; }
-    .drawer {
-      position: fixed; top: 0; right: 0; height: 100vh; width: min(460px, 100vw);
-      z-index: 90; background: var(--surface); border-left: 1px solid var(--border-hi);
-      transform: translateX(100%); transition: transform 0.24s ease;
-      display: flex; flex-direction: column;
-    }
-    .drawer.open { transform: translateX(0); }
-    .drawer-head {
-      padding: 18px 20px; border-bottom: 1px solid var(--border);
-      display: flex; justify-content: space-between; align-items: center;
-    }
-    .close-x {
-      width: 34px; height: 34px; border-radius: 9px; border: 1px solid var(--border);
-      background: var(--surface-2); color: var(--text); font-size: 1.1rem; cursor: pointer;
-    }
-    .drawer-body { padding: 18px 20px; overflow-y: auto; flex: 1; display: flex; flex-direction: column; gap: 14px; }
-
-    .item-row {
-      background: var(--bg); border: 1px solid var(--border); border-radius: 12px;
-      padding: 12px; display: flex; justify-content: space-between; align-items: center; gap: 10px;
-    }
-    .stepper { display: inline-flex; align-items: center; gap: 6px; }
-    .stepper button {
-      width: 28px; height: 28px; border-radius: 8px; border: 1px solid var(--border);
-      background: var(--surface-2); color: var(--text); font-weight: 800; cursor: pointer;
-    }
-    .del-btn { background: none; border: 0; color: var(--danger); font-size: 0.78rem; font-weight: 700; cursor: pointer; margin-left: 4px; }
-
-    .field label { display: block; font-size: 0.8rem; color: var(--muted); margin-bottom: 5px; }
-    .field input, .field select {
-      width: 100%; padding: 10px 12px; border-radius: var(--r-sm);
-      border: 1px solid var(--border); background: var(--bg); color: var(--text); font-size: 0.94rem;
-    }
-
     .pay-card {
       background: var(--accent-bg); border: 1px solid var(--border-hi);
-      border-radius: 12px; padding: 12px;
+      border-radius: 12px; padding: 12px; margin-bottom: 12px;
     }
     .pay-card-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
     .copy-sm {
@@ -202,18 +135,41 @@
     .summary-box {
       background: var(--gold-bg); border: 1px solid rgba(245, 185, 66, 0.35);
       border-radius: 12px; padding: 14px; display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 10px;
     }
-    .summary-box .big { font-size: 1.35rem; font-weight: 800; color: var(--gold); text-align: right; }
+    .summary-box .big { font-size: 1.4rem; font-weight: 800; color: var(--gold); text-align: right; }
     .summary-box .sub { font-size: 0.82rem; color: var(--text); text-align: right; }
 
     .msg-preview {
-      width: 100%; min-height: 104px; resize: vertical; padding: 10px;
+      width: 100%; min-height: 92px; resize: vertical; padding: 10px;
       border-radius: 10px; border: 1px solid var(--border); background: var(--bg);
-      color: #cbd5e1; font-size: 0.78rem;
+      color: #cbd5e1; font-size: 0.76rem; margin-bottom: 10px;
     }
 
-    .checkout-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .warn { font-size: 0.78rem; color: #fca5a5; min-height: 18px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 11px 16px; border-radius: var(--r-sm); border: 1px solid transparent;
+      font-weight: 700; font-size: 0.9rem; text-decoration: none; cursor: pointer; transition: 0.18s;
+    }
+    .btn-ws { background: var(--ws); color: #052210; }
+    .btn-fb { background: var(--fb); color: #fff; }
+    .btn-ghost { background: var(--surface-2); color: var(--text); border-color: var(--border); width: 100%; }
+    .checkout-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 8px; }
+    .warn { font-size: 0.78rem; color: #fca5a5; min-height: 18px; margin-bottom: 4px; }
+
+    section { padding: 28px 0; }
+    .sec-title { font-size: 1.45rem; font-weight: 800; margin-bottom: 14px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r); padding: 22px; }
+    .card-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+    .tag { font-size: 0.72rem; font-weight: 800; text-transform: uppercase; padding: 4px 10px; border-radius: 999px; }
+    .tag-blue { background: var(--accent-bg); color: var(--accent); }
+    .tag-gold { background: var(--gold-bg); color: var(--gold); }
+    .tag-ok { background: rgba(34, 197, 94, 0.14); color: #86efac; }
+    .price { font-size: 1.9rem; font-weight: 800; }
+    .price span { font-size: 0.88rem; color: var(--muted); font-weight: 500; }
+    .price-ves { color: var(--gold); font-size: 0.86rem; }
+
     .toast {
       position: fixed; top: 82px; right: 20px; z-index: 120;
       background: var(--surface-2); border: 1px solid var(--green); color: #dcfce7;
@@ -222,10 +178,13 @@
     }
     .toast.show { opacity: 1; transform: translateY(0); }
 
-    footer { margin-top: 40px; padding: 24px 0; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.85rem; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+    footer { margin-top: 32px; padding: 24px 0 36px; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.85rem; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
     footer a { color: var(--accent); text-decoration: none; }
 
-    @media (max-width: 820px) { .grid-2 { grid-template-columns: 1fr; } }
+    @media (max-width: 900px) {
+      .hero, .grid-2 { grid-template-columns: 1fr; }
+      .status-pill { display: none; }
+    }
   </style>
 </head>
 <body>
@@ -234,36 +193,125 @@
     <div class="wrap nav">
       <a href="#" class="brand">OSNEY<span>DEV</span></a>
       <div class="nav-actions">
+        <div class="status-pill"><span class="dot"></span><span data-i18n="instant">Instant delivery after payment verification</span></div>
         <div class="lang">
           <button type="button" id="btn-en" onclick="setLang('en')">EN</button>
           <button type="button" id="btn-es" onclick="setLang('es')">ES</button>
         </div>
-        <button type="button" class="cart-trigger" onclick="openDrawer()">
-          <span data-i18n="cartBtn">Cart</span>
-          <span class="cart-badge mono" id="nav-badge">0</span>
-        </button>
       </div>
     </div>
   </header>
 
   <main class="wrap">
     <section class="hero">
-      <div class="pill"><span class="dot"></span><span data-i18n="instant">Instant delivery after payment verification</span></div>
-      <h1 data-i18n-html="heroTitle">Minibia <span class="gold">KKs</span> Store — <span class="accent">Genesis &amp; Nemesis</span></h1>
-      <p class="hero-sub" data-i18n="heroSub">
-        Build your order with quick packs, verify your in-game character and payment reference, copy exact account details, and send your order to WhatsApp or Facebook.
-      </p>
-      <div class="meta-row">
-        <div class="meta-item mono">15.00 USDT / 1 KK</div>
-        <div class="meta-item mono" id="meta-rate">1 USDT = 1.111,50 VES</div>
-        <div class="meta-item mono">WA: <a href="https://wa.me/584123183549" target="_blank" rel="noopener noreferrer">+58 412-3183549</a></div>
+      <div>
+        <div class="status-pill" style="margin-bottom:10px;"><span class="dot"></span><span data-i18n="instant">Instant delivery after payment verification</span></div>
+        <h1 data-i18n-html="heroTitle">Minibia <span class="gold">KKs</span> — <span class="accent">Genesis &amp; Nemesis</span></h1>
+        <p class="hero-sub" data-i18n="heroSub">
+          Calculate exact payment in USDT and VES, copy account details, and open WhatsApp or Messenger with your order ready.
+        </p>
+
+        <div class="meta-row">
+          <div class="meta-item mono">15.00 USDT / 1 KK</div>
+          <div class="meta-item mono" id="meta-rate">1 USDT = 1.111,50 VES</div>
+          <div class="meta-item mono">WA: <a href="https://wa.me/584123183549" target="_blank" rel="noopener noreferrer">+58 412-3183549</a></div>
+        </div>
+
+        <div class="pay-panel">
+          <h2 data-i18n="payTitle">Accepted Payment Methods</h2>
+          <div class="pay-grid">
+            <span class="pay-chip mono">BS / Pago Móvil: BNC · 04123183549 · CI 23.469.317</span>
+            <span class="pay-chip mono">USDT / Binance: osneyblogs@gmail.com</span>
+            <span class="pay-chip mono">PayPal: osneyfv@gmail.com</span>
+            <span class="pay-chip">Nequi</span>
+            <span class="pay-chip">Zinli</span>
+            <span class="pay-chip">Western Union</span>
+          </div>
+        </div>
       </div>
+
+      <!-- CALCULATOR ON TOP -->
+      <aside class="calc-card" id="calculator">
+        <h2 data-i18n="calcTitle">Price Calculator</h2>
+        <p class="calc-sub" data-i18n="calcSub">Pick server, KKs amount, and payment method.</p>
+
+        <div class="server-tabs" role="tablist">
+          <button type="button" class="tab-btn active" id="tab-genesis" onclick="selectServer('genesis')">Genesis</button>
+          <button type="button" class="tab-btn" id="tab-nemesis" onclick="selectServer('nemesis')">Nemesis</button>
+        </div>
+
+        <div class="field">
+          <label for="amount">
+            <span data-i18n="qtyLbl">Amount (KKs)</span>
+            <span class="mono">15.00 USDT / KK</span>
+          </label>
+          <input type="number" id="amount" min="1" step="1" value="1" oninput="render()" />
+        </div>
+
+        <div class="quick-row">
+          <button type="button" class="chip-btn" onclick="setQty(1)">1 KK</button>
+          <button type="button" class="chip-btn" onclick="setQty(2)">2 KK</button>
+          <button type="button" class="chip-btn" onclick="setQty(5)">5 KK</button>
+          <button type="button" class="chip-btn" onclick="setQty(10)">10 KK</button>
+        </div>
+
+        <div class="field">
+          <label for="payment" data-i18n="methodLbl">Payment method</label>
+          <select id="payment" onchange="render()">
+            <option value="Usdt / Binance">Usdt / Binance</option>
+            <option value="Paypal">Paypal</option>
+            <option value="Pago Movil">Pago Movil</option>
+            <option value="BS">BS</option>
+            <option value="Nequi">Nequi</option>
+            <option value="Zinli">Zinli</option>
+            <option value="Wester">Wester</option>
+          </select>
+        </div>
+
+        <div class="pay-card">
+          <div class="pay-card-top">
+            <span class="mono" style="font-size:0.76rem; color:var(--accent); font-weight:700;" id="pay-label"></span>
+            <button type="button" class="copy-sm" id="copy-pay-btn" onclick="copyAccount()" data-i18n="copy">Copy</button>
+          </div>
+          <div class="mono" style="font-size:0.88rem; word-break:break-word;" id="pay-account"></div>
+          <div style="font-size:0.76rem; color:var(--muted); margin-top:4px;" id="pay-note"></div>
+        </div>
+
+        <div class="field">
+          <label for="charName" data-i18n="charLbl">In-game character name *</label>
+          <input type="text" id="charName" oninput="render()" placeholder="e.g. YourNick" />
+        </div>
+
+        <div class="field">
+          <label for="refCode" data-i18n="refLbl">Reference / TX ID (optional)</label>
+          <input type="text" id="refCode" oninput="render()" placeholder="TX ID or sender email" />
+        </div>
+
+        <div class="summary-box">
+          <div>
+            <small style="color:var(--muted); display:block;" data-i18n="totalLbl">Total to pay</small>
+            <span class="mono" style="font-size:0.78rem;" id="rate-line"></span>
+          </div>
+          <div>
+            <div class="big mono" id="sum-usdt">15.00 USDT</div>
+            <div class="sub mono" id="sum-ves">≈ 16.672,50 VES</div>
+          </div>
+        </div>
+
+        <div class="warn" id="warn-msg"></div>
+
+        <textarea id="msg-preview" class="msg-preview mono" readonly></textarea>
+
+        <div class="checkout-btns">
+          <a id="ws-btn" class="btn btn-ws" href="#" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+          <a id="fb-btn" class="btn btn-fb" href="#" target="_blank" rel="noopener noreferrer" onclick="copyForFb()">Messenger</a>
+        </div>
+        <button type="button" class="btn btn-ghost" onclick="copySummary()" data-i18n="copyMsg">Copy message</button>
+      </aside>
     </section>
 
     <section>
-      <h2 class="sec-title" data-i18n="serversTitle">Select KKs Packs</h2>
-      <p class="sec-sub" data-i18n="serversSub">Combine Genesis and Nemesis in one cart. All deliveries happen right after payment validation.</p>
-
+      <h2 class="sec-title" data-i18n="serversTitle">Servers</h2>
       <div class="grid-2">
         <article class="card">
           <div class="card-top">
@@ -273,15 +321,6 @@
           <h3>Minibia — Genesis</h3>
           <div class="price mono">15.00 <span>USDT / 1 KK</span></div>
           <div class="price-ves mono" id="ves-genesis">≈ 16.672,50 VES</div>
-          <div class="quick-row">
-            <button type="button" class="chip-btn" onclick="quickAdd('genesis', 1)">+1 KK</button>
-            <button type="button" class="chip-btn" onclick="quickAdd('genesis', 5)">+5 KK</button>
-            <button type="button" class="chip-btn" onclick="quickAdd('genesis', 10)">+10 KK</button>
-          </div>
-          <div class="add-box">
-            <input type="number" id="qty-genesis" min="1" value="1" />
-            <button type="button" class="btn btn-primary" onclick="addCustom('genesis')" data-i18n="add">Add to cart</button>
-          </div>
         </article>
 
         <article class="card">
@@ -292,30 +331,7 @@
           <h3>Minibia — Nemesis</h3>
           <div class="price mono">15.00 <span>USDT / 1 KK</span></div>
           <div class="price-ves mono" id="ves-nemesis">≈ 16.672,50 VES</div>
-          <div class="quick-row">
-            <button type="button" class="chip-btn" onclick="quickAdd('nemesis', 1)">+1 KK</button>
-            <button type="button" class="chip-btn" onclick="quickAdd('nemesis', 5)">+5 KK</button>
-            <button type="button" class="chip-btn" onclick="quickAdd('nemesis', 10)">+10 KK</button>
-          </div>
-          <div class="add-box">
-            <input type="number" id="qty-nemesis" min="1" value="1" />
-            <button type="button" class="btn btn-primary" onclick="addCustom('nemesis')" data-i18n="add">Add to cart</button>
-          </div>
         </article>
-      </div>
-    </section>
-
-    <section>
-      <h2 class="sec-title" data-i18n="payTitle">Payment Methods</h2>
-      <div class="card">
-        <div class="pay-grid">
-          <span class="pay-chip mono">BS / Pago Móvil: BNC · 04123183549 · CI 23.469.317</span>
-          <span class="pay-chip mono">USDT / Binance: osneyblogs@gmail.com</span>
-          <span class="pay-chip mono">PayPal: osneyfv@gmail.com</span>
-          <span class="pay-chip">Nequi</span>
-          <span class="pay-chip">Zinli</span>
-          <span class="pay-chip">Western Union</span>
-        </div>
       </div>
     </section>
 
@@ -324,89 +340,6 @@
       <div class="mono">Cabimas, Venezuela</div>
     </footer>
   </main>
-
-  <!-- Floating Cart Summary -->
-  <div class="sticky-bar">
-    <div>
-      <strong class="mono" id="bar-total">0.00 USDT · 0 KKs</strong>
-      <small class="mono" id="bar-ves">≈ 0,00 VES</small>
-    </div>
-    <button type="button" class="btn btn-primary" style="flex:0 0 auto;" onclick="openDrawer()" data-i18n="reviewOrder">
-      Review &amp; Checkout
-    </button>
-  </div>
-
-  <!-- Drawer -->
-  <div class="backdrop" id="backdrop" onclick="closeDrawer()"></div>
-  <aside class="drawer" id="drawer" aria-label="Cart drawer">
-    <div class="drawer-head">
-      <h2 data-i18n="cartTitle">Your Cart</h2>
-      <div style="display:flex; gap:8px;">
-        <button type="button" class="copy-sm" onclick="clearCart()" data-i18n="clear">Clear</button>
-        <button type="button" class="close-x" onclick="closeDrawer()">×</button>
-      </div>
-    </div>
-
-    <div class="drawer-body">
-      <div id="drawer-items"></div>
-
-      <div class="field">
-        <label for="payment" data-i18n="methodLbl">Payment method</label>
-        <select id="payment" onchange="render()">
-          <option value="Usdt / Binance">Usdt / Binance</option>
-          <option value="Paypal">Paypal</option>
-          <option value="Pago Movil">Pago Movil</option>
-          <option value="BS">BS</option>
-          <option value="Nequi">Nequi</option>
-          <option value="Zinli">Zinli</option>
-          <option value="Wester">Wester</option>
-        </select>
-      </div>
-
-      <div class="pay-card">
-        <div class="pay-card-top">
-          <span class="mono" style="font-size:0.76rem; color:var(--accent); font-weight:700;" id="pay-label"></span>
-          <button type="button" class="copy-sm" id="copy-pay-btn" onclick="copyAccount()" data-i18n="copy">Copy</button>
-        </div>
-        <div class="mono" style="font-size:0.88rem; word-break:break-word;" id="pay-account"></div>
-        <div style="font-size:0.76rem; color:var(--muted); margin-top:4px;" id="pay-note"></div>
-      </div>
-
-      <div class="field">
-        <label for="charName" data-i18n="charLbl">In-game character name *</label>
-        <input type="text" id="charName" oninput="render()" placeholder="e.g. YourNick" />
-      </div>
-
-      <div class="field">
-        <label for="refCode" data-i18n="refLbl">Reference / TX ID (optional)</label>
-        <input type="text" id="refCode" oninput="render()" placeholder="TX ID or sender email" />
-      </div>
-
-      <div class="summary-box">
-        <div>
-          <small style="color:var(--muted); display:block;" data-i18n="totalLbl">Total to pay</small>
-          <span class="mono" style="font-size:0.78rem;" id="rate-line"></span>
-        </div>
-        <div>
-          <div class="big mono" id="sum-usdt">0.00 USDT</div>
-          <div class="sub mono" id="sum-ves">≈ 0,00 VES</div>
-        </div>
-      </div>
-
-      <div class="warn" id="warn-msg"></div>
-
-      <div class="field" style="margin-bottom:0;">
-        <label for="msg-preview" data-i18n="previewLbl">Order message preview</label>
-        <textarea id="msg-preview" class="msg-preview mono" readonly></textarea>
-      </div>
-
-      <div class="checkout-btns">
-        <a id="ws-btn" class="btn btn-ws" href="#" target="_blank" rel="noopener noreferrer">WhatsApp</a>
-        <a id="fb-btn" class="btn btn-fb" href="#" target="_blank" rel="noopener noreferrer" onclick="copyForFb()">Messenger</a>
-      </div>
-      <button type="button" class="btn btn-ghost" onclick="copySummary()" data-i18n="copyMsg">Copy message</button>
-    </div>
-  </aside>
 
   <div class="toast" id="toast"></div>
 
@@ -437,58 +370,42 @@
       en: {
         title: 'OSNEYDEV | Minibia KKs Store — Genesis & Nemesis',
         instant: 'Instant delivery after payment verification',
-        heroTitle: 'Minibia <span class="gold">KKs</span> Store — <span class="accent">Genesis &amp; Nemesis</span>',
-        heroSub: 'Build your order with quick packs, verify your in-game character and payment reference, copy exact account details, and send your order to WhatsApp or Facebook.',
-        serversTitle: 'Select KKs Packs',
-        serversSub: 'Combine Genesis and Nemesis in one cart. All deliveries happen right after payment validation.',
-        instantTag: 'Instant',
-        add: 'Add to cart',
-        payTitle: 'Payment Methods',
-        cartBtn: 'Cart',
-        reviewOrder: 'Review & Checkout',
-        cartTitle: 'Your Cart',
-        clear: 'Clear',
-        empty: 'No KKs in your cart yet.',
+        heroTitle: 'Minibia <span class="gold">KKs</span> — <span class="accent">Genesis &amp; Nemesis</span>',
+        heroSub: 'Calculate exact payment in USDT and VES, copy account details, and open WhatsApp or Messenger with your order ready.',
+        payTitle: 'Accepted Payment Methods',
+        calcTitle: 'Price Calculator',
+        calcSub: 'Pick server, KKs amount, and payment method.',
+        qtyLbl: 'Amount (KKs)',
         methodLbl: 'Payment method',
         copy: 'Copy',
         charLbl: 'In-game character name *',
         refLbl: 'Reference / TX ID (optional)',
         totalLbl: 'Total to pay',
-        previewLbl: 'Order message preview',
         copyMsg: 'Copy message',
-        remove: 'Remove',
-        needItems: 'Add at least 1 KK to checkout.',
-        needChar: 'Enter your in-game character name to enable chat checkout.',
-        added: 'Added to cart',
+        serversTitle: 'Servers',
+        instantTag: 'Instant',
+        needChar: 'Enter your in-game character name to send via chat.',
         copied: 'Copied to clipboard',
         fbCopied: 'Copied. Paste it in Messenger'
       },
       es: {
-        title: 'OSNEYDEV | Tienda de KKs Minibia — Génesis & Némesis',
+        title: 'OSNEYDEV | KKs Minibia — Génesis & Némesis',
         instant: 'Entrega inmediata tras validar el pago',
-        heroTitle: 'Tienda de <span class="gold">KKs</span> Minibia — <span class="accent">Génesis &amp; Némesis</span>',
-        heroSub: 'Arma tu pedido con packs rápidos, revisa tu personaje y referencia, copia los datos exactos y envía el pedido a WhatsApp o Facebook.',
-        serversTitle: 'Elige packs de KKs',
-        serversSub: 'Combina Génesis y Némesis en un solo carrito. Entrega inmediata al validar el pago.',
-        instantTag: 'Inmediata',
-        add: 'Agregar',
-        payTitle: 'Métodos de pago',
-        cartBtn: 'Carrito',
-        reviewOrder: 'Revisar y pedir',
-        cartTitle: 'Tu carrito',
-        clear: 'Vaciar',
-        empty: 'Tu carrito está vacío.',
+        heroTitle: 'KKs <span class="gold">Minibia</span> — <span class="accent">Génesis &amp; Némesis</span>',
+        heroSub: 'Calcula el monto exacto en USDT y Bs., copia los datos de pago y abre WhatsApp o Messenger con tu pedido listo.',
+        payTitle: 'Métodos de pago aceptados',
+        calcTitle: 'Calculadora de precios',
+        calcSub: 'Elige servidor, cantidad de KKs y método de pago.',
+        qtyLbl: 'Cantidad (KKs)',
         methodLbl: 'Método de pago',
         copy: 'Copiar',
         charLbl: 'Nombre de personaje en juego *',
         refLbl: 'Referencia / comprobante (opcional)',
         totalLbl: 'Total a pagar',
-        previewLbl: 'Vista previa del mensaje',
         copyMsg: 'Copiar mensaje',
-        remove: 'Quitar',
-        needItems: 'Agrega al menos 1 KK para continuar.',
-        needChar: 'Escribe el nombre de tu personaje para habilitar el envío.',
-        added: 'Agregado al carrito',
+        serversTitle: 'Servidores',
+        instantTag: 'Inmediata',
+        needChar: 'Escribe el nombre de tu personaje para enviar por chat.',
         copied: 'Copiado al portapapeles',
         fbCopied: 'Copiado. Pégalo en Messenger'
       }
@@ -501,8 +418,7 @@
       return list.some(x => x.toLowerCase().startsWith('es')) ? 'es' : 'en';
     })();
 
-    let cart = JSON.parse(localStorage.getItem('osney_cart_v2') || '[]');
-
+    let currentServer = 'genesis';
     const vesFmt = n => n.toLocaleString('es-VE', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
     function toast(text) {
@@ -513,14 +429,16 @@
       toast._t = setTimeout(() => el.classList.remove('show'), 1800);
     }
 
-    function openDrawer() {
-      document.getElementById('backdrop').classList.add('open');
-      document.getElementById('drawer').classList.add('open');
+    function selectServer(server) {
+      currentServer = server;
+      document.getElementById('tab-genesis').classList.toggle('active', server === 'genesis');
+      document.getElementById('tab-nemesis').classList.toggle('active', server === 'nemesis');
+      render();
     }
 
-    function closeDrawer() {
-      document.getElementById('backdrop').classList.remove('open');
-      document.getElementById('drawer').classList.remove('open');
+    function setQty(n) {
+      document.getElementById('amount').value = n;
+      render();
     }
 
     function setLang(next) {
@@ -540,66 +458,31 @@
         if (TXT[next][k]) el.innerHTML = TXT[next][k];
       });
 
+      document.getElementById('tab-genesis').textContent = SERVERS.genesis[next];
+      document.getElementById('tab-nemesis').textContent = SERVERS.nemesis[next];
       document.getElementById('meta-rate').textContent = `1 USDT = ${vesFmt(TASA_BS_POR_USDT)} VES`;
       document.getElementById('ves-genesis').textContent = `≈ ${vesFmt(SERVERS.genesis.price * TASA_BS_POR_USDT)} VES`;
       document.getElementById('ves-nemesis').textContent = `≈ ${vesFmt(SERVERS.nemesis.price * TASA_BS_POR_USDT)} VES`;
       render();
     }
 
-    function pushItem(server, qty) {
-      const n = Math.max(1, parseInt(qty, 10) || 1);
-      const found = cart.find(i => i.server === server);
-      if (found) found.qty += n;
-      else cart.push({ server, qty: n });
-      localStorage.setItem('osney_cart_v2', JSON.stringify(cart));
-      render();
-      toast(`${TXT[lang].added} (+${n} KK)`);
-    }
-
-    function quickAdd(server, n) { pushItem(server, n); }
-    function addCustom(server) { pushItem(server, document.getElementById(`qty-${server}`).value); }
-
-    function step(server, delta) {
-      const item = cart.find(i => i.server === server);
-      if (!item) return;
-      item.qty += delta;
-      if (item.qty <= 0) cart = cart.filter(i => i.server !== server);
-      localStorage.setItem('osney_cart_v2', JSON.stringify(cart));
-      render();
-    }
-
-    function removeItem(server) {
-      cart = cart.filter(i => i.server !== server);
-      localStorage.setItem('osney_cart_v2', JSON.stringify(cart));
-      render();
-    }
-
-    function clearCart() {
-      cart = [];
-      localStorage.setItem('osney_cart_v2', '[]');
-      render();
-    }
-
     function buildMsg() {
+      const qty = Math.max(1, parseInt(document.getElementById('amount').value, 10) || 1);
+      const s = SERVERS[currentServer];
       const method = document.getElementById('payment').value;
       const pay = PAYMENTS[method];
       const charName = document.getElementById('charName').value.trim() || '-';
       const ref = document.getElementById('refCode').value.trim() || '-';
-      const totalKK = cart.reduce((a, b) => a + b.qty, 0);
-      const totalUsdt = cart.reduce((a, b) => a + b.qty * SERVERS[b.server].price, 0);
+      const totalUsdt = qty * s.price;
       const totalVes = totalUsdt * TASA_BS_POR_USDT;
-
-      const lines = cart.map(i => {
-        const s = SERVERS[i.server];
-        return `- ${s[lang]}: ${i.qty} KK (${(i.qty * s.price).toFixed(2)} USDT)`;
-      });
 
       return [
         lang === 'es' ? 'Pedido Minibia (OSNEYDEV):' : 'Minibia Order (OSNEYDEV):',
-        ...(lines.length ? lines : ['- Empty']),
-        `Total: ${totalKK} KK · ${totalUsdt.toFixed(2)} USDT (≈ ${vesFmt(totalVes)} VES @ ${TASA_BS_POR_USDT.toFixed(2)})`,
-        `Payment: ${method} (${pay.account})`,
-        `Character: ${charName}`,
+        `${lang === 'es' ? 'Servidor' : 'Server'}: ${s[lang]}`,
+        `${lang === 'es' ? 'Cantidad' : 'Amount'}: ${qty} KK`,
+        `Total: ${totalUsdt.toFixed(2)} USDT (≈ ${vesFmt(totalVes)} VES @ ${TASA_BS_POR_USDT.toFixed(2)})`,
+        `${lang === 'es' ? 'Pago' : 'Payment'}: ${method} (${pay.account})`,
+        `${lang === 'es' ? 'Personaje' : 'Character'}: ${charName}`,
         `Ref: ${ref}`,
         TXT[lang].instant
       ].join('\n');
@@ -607,39 +490,14 @@
 
     function render() {
       const t = TXT[lang];
-      const totalKK = cart.reduce((a, b) => a + b.qty, 0);
-      const totalUsdt = cart.reduce((a, b) => a + b.qty * SERVERS[b.server].price, 0);
+      const qty = Math.max(1, parseInt(document.getElementById('amount').value, 10) || 1);
+      const s = SERVERS[currentServer];
+      const totalUsdt = qty * s.price;
       const totalVes = totalUsdt * TASA_BS_POR_USDT;
 
-      document.getElementById('nav-badge').textContent = totalKK;
-      document.getElementById('bar-total').textContent = `${totalUsdt.toFixed(2)} USDT · ${totalKK} KKs`;
-      document.getElementById('bar-ves').textContent = `≈ ${vesFmt(totalVes)} VES`;
       document.getElementById('sum-usdt').textContent = `${totalUsdt.toFixed(2)} USDT`;
       document.getElementById('sum-ves').textContent = `≈ ${vesFmt(totalVes)} VES`;
       document.getElementById('rate-line').textContent = `1 USDT = ${vesFmt(TASA_BS_POR_USDT)} VES`;
-
-      const wrap = document.getElementById('drawer-items');
-      if (!cart.length) {
-        wrap.innerHTML = `<div style="padding:18px;text-align:center;color:var(--muted);border:1px dashed var(--border);border-radius:12px;">${t.empty}</div>`;
-      } else {
-        wrap.innerHTML = cart.map(i => {
-          const s = SERVERS[i.server];
-          return `
-            <div class="item-row">
-              <div>
-                <div style="font-weight:700;font-size:0.9rem;">${s[lang]} · ${i.qty} KK</div>
-                <div class="mono" style="font-size:0.78rem;color:var(--muted);">${(i.qty * s.price).toFixed(2)} USDT</div>
-              </div>
-              <div class="stepper">
-                <button type="button" onclick="step('${i.server}',-1)">-</button>
-                <span class="mono" style="min-width:20px;text-align:center;">${i.qty}</span>
-                <button type="button" onclick="step('${i.server}',1)">+</button>
-                <button type="button" class="del-btn" onclick="removeItem('${i.server}')">${t.remove}</button>
-              </div>
-            </div>
-          `;
-        }).join('');
-      }
 
       const method = document.getElementById('payment').value;
       const pay = PAYMENTS[method];
@@ -652,18 +510,14 @@
       document.getElementById('msg-preview').value = msg;
 
       const charOk = document.getElementById('charName').value.trim().length > 0;
-      const ready = cart.length > 0 && charOk;
-      const warn = document.getElementById('warn-msg');
-      if (!cart.length) warn.textContent = t.needItems;
-      else if (!charOk) warn.textContent = t.needChar;
-      else warn.textContent = '';
+      document.getElementById('warn-msg').textContent = charOk ? '' : t.needChar;
 
       const ws = document.getElementById('ws-btn');
       const fb = document.getElementById('fb-btn');
       ws.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
       fb.href = `https://m.me/${FACEBOOK_USER}`;
-      ws.classList.toggle('btn-disabled', !ready);
-      fb.classList.toggle('btn-disabled', !ready);
+      ws.style.opacity = charOk ? '1' : '0.6';
+      fb.style.opacity = charOk ? '1' : '0.6';
     }
 
     function copyAccount() {
