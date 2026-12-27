@@ -233,7 +233,6 @@
     .section-head p { color: var(--text-muted); font-size: 0.94rem; }
 
     .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
 
     .card {
       background: var(--bg-surface); border: 1px solid var(--border);
@@ -276,7 +275,7 @@
     }
 
     @media (max-width: 900px) {
-      .hero, .grid-2, .grid-3, .contact-grid { grid-template-columns: 1fr; }
+      .hero, .grid-2, .contact-grid { grid-template-columns: 1fr; }
       .hero { padding-top: 32px; }
     }
   </style>
@@ -440,7 +439,7 @@
     </section>
 
     <footer>
-      <div>© 2026 <strong style="color:var(--text-main);">OSNEYDEV</strong> · Minibia (Genesis &amp; Nemesis)</div>
+      <div>© 2026 <strong style="color:var(--text-main);">OSNEYDEV</strong> · Minibia (Genesis &amp; Nemesis) · <span class="mono">+58 412-3183549</span></div>
       <div class="mono" style="color:var(--accent);">Cabimas, Venezuela</div>
     </footer>
   </main>
@@ -450,7 +449,7 @@
     // QUICK CONFIG — EDIT ONLY HERE
     // =========================================================================
     const TASA_BS_POR_USDT = 1111.50;
-    const WHATSAPP_NUMBER  = '584120000000';
+    const WHATSAPP_NUMBER  = '584123183549';
     const FACEBOOK_USER    = 'tu.usuario';
 
     const SERVERS = {
@@ -476,19 +475,19 @@
         }
       },
       'Pago Movil': {
-        account: 'Request details in chat',
-        copyable: false,
+        account: 'BNC · 04123183549 · CI 23.469.317',
+        copyable: true,
         note: {
-          en: 'Ask for current Pago Móvil details on WhatsApp or Facebook.',
-          es: 'Solicita los datos vigentes de Pago Móvil por WhatsApp o Facebook.'
+          en: 'Pago Móvil in VES (BNC). Send your reference after paying.',
+          es: 'Pago Móvil en Bs. (BNC). Reporta tu referencia al pagar.'
         }
       },
       'BS': {
-        account: 'Request details in chat',
-        copyable: false,
+        account: 'BNC · 04123183549 · CI 23.469.317',
+        copyable: true,
         note: {
-          en: 'Confirm VES amount and request transfer details in chat.',
-          es: 'Confirma el monto en Bs. y solicita los datos en el chat.'
+          en: 'VES transfer / Pago Móvil (BNC). Send receipt in chat.',
+          es: 'Transferencia / Pago Móvil en Bs. (BNC). Envía comprobante.'
         }
       },
       'Nequi': {
