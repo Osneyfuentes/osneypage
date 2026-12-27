@@ -314,6 +314,51 @@
       margin-top: 14px;
     }
 
+    .action-stack {
+      display: grid;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .action-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .btn-ws {
+      background: #25d366;
+      color: #041b0c;
+    }
+
+    .btn-ws:hover {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+    }
+
+    .btn-fb {
+      background: #1877f2;
+      color: #ffffff;
+    }
+
+    .btn-fb:hover {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+    }
+
+    .btn-copy-sm {
+      padding: 10px 14px;
+      font-size: 0.85rem;
+      background: var(--bg-surface-2);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+    }
+
+    .btn-copy-sm:hover {
+      color: var(--text-main);
+      border-color: var(--border-accent);
+    }
+
     /* SECTIONS */
     section {
       padding: 44px 0;
@@ -483,7 +528,7 @@
       <a href="#" class="brand">OSNEY<span>DEV</span></a>
       <div class="status-pill">
         <span class="dot"></span>
-        Stock Disponible · Atención Rápida
+        Pedidos Abiertos · Entrega hasta 6h hábiles
       </div>
     </div>
   </header>
@@ -521,7 +566,7 @@
         <div class="field">
           <label for="amount">
             <span>Cantidad (KKs)</span>
-            <span class="mono" id="rate-label">$1.00 / 1 KK</span>
+            <span class="mono" id="rate-label">15.00 USDT / 1 KK</span>
           </label>
           <input type="number" id="amount" min="1" step="1" value="10" oninput="updateCalc()" />
         </div>
@@ -529,16 +574,19 @@
         <div class="field">
           <label for="payment"><span>Método de pago</span></label>
           <select id="payment" onchange="updateCalc()">
-            <option value="Binance Pay (USDT)">Binance Pay (USDT)</option>
-            <option value="Pago Móvil (BS)">Pago Móvil (BS)</option>
-            <option value="Zinli / Wally">Zinli / Wally</option>
-            <option value="Transferencia / Otro">Transferencia / Otro</option>
+            <option value="BS">BS</option>
+            <option value="Nequi">Nequi</option>
+            <option value="Usdt / Binance" selected>Usdt / Binance</option>
+            <option value="Zinli">Zinli</option>
+            <option value="Wester">Wester</option>
+            <option value="Pago Movil">Pago Movil</option>
+            <option value="Paypal">Paypal</option>
           </select>
         </div>
 
         <div class="field">
           <label for="charName"><span>Nombre de tu personaje en juego</span></label>
-          <input type="text" id="charName" placeholder="Ej: TuNick" />
+          <input type="text" id="charName" placeholder="Ej: TuNick" oninput="updateCalc()" />
         </div>
 
         <div class="calc-result">
@@ -546,12 +594,25 @@
             <small>Total estimado</small>
             <span class="mono" id="summary-server" style="font-size: 0.85rem; color: var(--text-main);">Minibia · Génesis</span>
           </div>
-          <div class="calc-total mono" id="total-price">$10.00</div>
+          <div class="calc-total mono" id="total-price">150.00 USDT</div>
         </div>
+        <p style="font-size: 0.78rem; color: var(--text-muted); text-align: center; margin-top: 8px;">
+          Entrega estimada: hasta 6 horas hábiles tras confirmar el pago.
+        </p>
 
-        <button class="btn btn-primary full-btn" type="button" onclick="sendOrder()">
-          Copiar pedido y contactar
-        </button>
+        <div class="action-stack">
+          <div class="action-row">
+            <a id="ws-link" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-ws" onclick="return handleWhatsApp()">
+              WhatsApp
+            </a>
+            <button type="button" class="btn btn-fb" onclick="handleFacebook()">
+              Facebook
+            </button>
+          </div>
+          <button class="btn btn-copy-sm" type="button" onclick="copyOrder()">
+            Solo copiar mensaje del pedido
+          </button>
+        </div>
         <p id="copy-feedback" style="text-align:center; font-size:0.78rem; color:#86efac; margin-top:8px; min-height:18px;"></p>
       </aside>
     </div>
@@ -560,35 +621,35 @@
     <section id="precios">
       <div class="section-head">
         <h2>Servidores disponibles</h2>
-        <p>Ajusta tus tasas de venta en el script cuando cambie el mercado.</p>
+        <p>Tasa fija y transparente en ambos servidores.</p>
       </div>
 
       <div class="grid-2">
         <article class="card">
           <div class="card-top">
             <span class="tag tag-blue">Servidor Activo</span>
-            <span class="tag tag-green">Entrega 5-15 min</span>
+            <span class="tag tag-green">Entrega hasta 6h hábiles</span>
           </div>
           <h3>Minibia — Génesis</h3>
-          <div class="price-big mono">$1.00 <span>/ 1 KK</span></div>
+          <div class="price-big mono">15 USDT <span>/ 1 KK</span></div>
           <ul class="list">
             <li>Entrega directa cara a cara o por banco/correo.</li>
             <li>Descuentos disponibles por compras al mayor.</li>
-            <li>Verificación de stock al instante antes de pagar.</li>
+            <li>Entrega coordinada en un plazo de hasta 6 horas hábiles tras confirmar el pago.</li>
           </ul>
         </article>
 
         <article class="card">
           <div class="card-top">
             <span class="tag tag-gold">Servidor Activo</span>
-            <span class="tag tag-green">Entrega 5-15 min</span>
+            <span class="tag tag-green">Entrega hasta 6h hábiles</span>
           </div>
           <h3>Minibia — Némesis</h3>
-          <div class="price-big mono">$1.00 <span>/ 1 KK</span></div>
+          <div class="price-big mono">15 USDT <span>/ 1 KK</span></div>
           <ul class="list">
             <li>Entrega segura en ciudad principal o punto acordado.</li>
             <li>Stock actualizado diariamente para pedidos grandes o pequeños.</li>
-            <li>Confirmación inmediata con captura de entrega.</li>
+            <li>Entrega coordinada en un plazo de hasta 6 horas hábiles tras confirmar el pago.</li>
           </ul>
         </article>
       </div>
@@ -622,7 +683,7 @@
           <div class="step-num">3</div>
           <h3>Recibe tus KKs</h3>
           <p style="color: var(--text-muted); font-size: 0.9rem; margin-top: 6px;">
-            Una vez verificado el pago, coordinamos la entrega en el juego al personaje que indicaste.
+            Una vez verificado el pago, coordinamos y completamos la entrega en el juego en un plazo de hasta 6 horas hábiles al personaje que indicaste.
           </p>
         </div>
       </div>
@@ -630,10 +691,13 @@
       <div class="card" style="margin-top: 20px;">
         <h3>Métodos de pago aceptados</h3>
         <div class="payments">
-          <span class="pay-pill">Binance Pay (USDT)</span>
-          <span class="pay-pill">Pago Móvil (BS)</span>
-          <span class="pay-pill">Zinli / Wally</span>
-          <span class="pay-pill">Transferencia</span>
+          <span class="pay-pill">BS</span>
+          <span class="pay-pill">Nequi</span>
+          <span class="pay-pill">Usdt / Binance</span>
+          <span class="pay-pill">Zinli</span>
+          <span class="pay-pill">Wester</span>
+          <span class="pay-pill">Pago Movil</span>
+          <span class="pay-pill">Paypal</span>
         </div>
       </div>
     </section>
@@ -645,10 +709,16 @@
   </main>
 
   <script>
-    // Ajusta aquí tus precios por 1 KK en USD
+    // =========================================================
+    // CONFIGURA AQUÍ TU CONTACTO DIRECTO (SOLO EDITA ESTO)
+    // =========================================================
+    const WHATSAPP_NUMBER = '584120000000'; // Ej: 584121234567 (código de país + número, sin + ni espacios)
+    const FACEBOOK_USER   = 'TU_USUARIO_FACEBOOK'; // Ej: osneydev (el usuario de tu perfil o página de Facebook)
+
+    // Precios por 1 KK en USDT
     const RATES = {
-      genesis: { name: 'Génesis', pricePerKK: 1.00 },
-      nemesis: { name: 'Némesis', pricePerKK: 1.00 }
+      genesis: { name: 'Génesis', pricePerKK: 15.00 },
+      nemesis: { name: 'Némesis', pricePerKK: 15.00 }
     };
 
     let currentServer = 'genesis';
@@ -660,37 +730,71 @@
       updateCalc();
     }
 
-    function updateCalc() {
-      const qty = Math.max(1, Number(document.getElementById('amount').value) || 0);
-      const info = RATES[currentServer];
-      const total = qty * info.pricePerKK;
-
-      document.getElementById('rate-label').textContent = `$${info.pricePerKK.toFixed(2)} / 1 KK`;
-      document.getElementById('summary-server').textContent = `Minibia · ${info.name}`;
-      document.getElementById('total-price').textContent = `$${total.toFixed(2)}`;
-    }
-
-    function sendOrder() {
+    function buildOrderMessage() {
       const qty = Math.max(1, Number(document.getElementById('amount').value) || 1);
       const payment = document.getElementById('payment').value;
       const charName = document.getElementById('charName').value.trim() || 'Por indicar';
       const info = RATES[currentServer];
       const total = (qty * info.pricePerKK).toFixed(2);
 
-      const message =
+      return (
         `Hola, quiero comprar KKs en Minibia\n` +
         `Servidor: ${info.name}\n` +
         `Cantidad: ${qty} KK\n` +
-        `Total estimado: $${total}\n` +
-        `Pago: ${payment}\n` +
-        `Personaje: ${charName}`;
+        `Total estimado: ${total} USDT\n` +
+        `Método de pago: ${payment}\n` +
+        `Personaje: ${charName}\n` +
+        `(Entiendo el plazo de entrega de hasta 6 horas hábiles tras confirmar el pago)`
+      );
+    }
 
-      navigator.clipboard.writeText(message).then(() => {
-        document.getElementById('copy-feedback').textContent =
-          'Pedido copiado al portapapeles. Pégalo en WhatsApp, Telegram o Discord.';
-      }).catch(() => {
-        document.getElementById('copy-feedback').textContent = message;
-      });
+    function updateCalc() {
+      const qty = Math.max(1, Number(document.getElementById('amount').value) || 0);
+      const info = RATES[currentServer];
+      const total = qty * info.pricePerKK;
+
+      document.getElementById('rate-label').textContent = `${info.pricePerKK.toFixed(2)} USDT / 1 KK`;
+      document.getElementById('summary-server').textContent = `Minibia · ${info.name}`;
+      document.getElementById('total-price').textContent = `${total.toFixed(2)} USDT`;
+
+      // Actualiza el enlace directo de WhatsApp en tiempo real
+      const encoded = encodeURIComponent(buildOrderMessage());
+      document.getElementById('ws-link').href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encoded}`;
+    }
+
+    function copyTextFallback(text) {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      const ok = document.execCommand('copy');
+      document.body.removeChild(textarea);
+      return ok;
+    }
+
+    function copyOrder() {
+      const message = buildOrderMessage();
+      const feedback = document.getElementById('copy-feedback');
+      const ok = copyTextFallback(message);
+      feedback.textContent = ok
+        ? 'Pedido copiado al portapapeles.'
+        : 'No se pudo copiar automáticamente, selecciona el texto.';
+    }
+
+    function handleWhatsApp() {
+      updateCalc();
+      document.getElementById('copy-feedback').textContent = 'Abriendo WhatsApp con tu pedido...';
+      return true;
+    }
+
+    function handleFacebook() {
+      const message = buildOrderMessage();
+      copyTextFallback(message);
+      document.getElementById('copy-feedback').textContent =
+        'Pedido copiado. Pégalo en el chat de Facebook Messenger.';
+      window.open(`https://m.me/${FACEBOOK_USER}`, '_blank', 'noopener,noreferrer');
     }
 
     updateCalc();
