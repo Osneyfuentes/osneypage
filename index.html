@@ -4,26 +4,57 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>OSNEYDEV | Minibia KKs Store — Genesis &amp; Nemesis</title>
+  <meta name="description" content="Direct Minibia KKs cart for Genesis and Nemesis at 15 USDT/KK. Instant delivery after payment verification via USDT/Binance, PayPal, and BNC Pago Móvil." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://osneyfuentes.github.io/osneypage/" />
+
+  <!-- Open Graph / Social Preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="OSNEYDEV | Minibia KKs Store (Genesis &amp; Nemesis)" />
+  <meta property="og:description" content="15 USDT / 1 KK · Cart checkout with live VES calculation, PayPal, Binance, and BNC Pago Móvil." />
+  <meta property="og:url" content="https://osneyfuentes.github.io/osneypage/" />
+  <meta name="twitter:card" content="summary_large_image" />
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fira+Code:wght@400;600&display=swap" rel="stylesheet" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Store",
+    "name": "OSNEYDEV — Minibia KKs",
+    "telephone": "+58 412-3183549",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Cabimas",
+      "addressRegion": "Zulia",
+      "addressCountry": "VE"
+    },
+    "makesOffer": [
+      { "@type": "Offer", "name": "Minibia Genesis 1 KK", "price": "15.00", "priceCurrency": "USD" },
+      { "@type": "Offer", "name": "Minibia Nemesis 1 KK", "price": "15.00", "priceCurrency": "USD" }
+    ]
+  }
+  </script>
+
   <style>
     :root {
       --bg-main: #070b12;
       --bg-surface: #0f1623;
       --bg-surface-2: #151f30;
-      --border: rgba(255, 255, 255, 0.08);
-      --border-accent: rgba(0, 212, 255, 0.4);
+      --border: rgba(255, 255, 255, 0.1);
+      --border-accent: rgba(0, 212, 255, 0.45);
       --accent: #00d4ff;
-      --accent-soft: rgba(0, 212, 255, 0.12);
+      --accent-soft: rgba(0, 212, 255, 0.14);
       --gold: #f5b942;
-      --gold-soft: rgba(245, 185, 66, 0.12);
+      --gold-soft: rgba(245, 185, 66, 0.14);
       --green: #22c55e;
       --ws-green: #25d366;
       --fb-blue: #1877f2;
       --danger: #f87171;
-      --text-main: #f1f5f9;
-      --text-muted: #94a3b8;
+      --text-main: #f8fafc;
+      --text-muted: #cbd5e1;
       --radius: 16px;
       --radius-sm: 10px;
     }
@@ -34,8 +65,8 @@
     body {
       font-family: 'Inter', system-ui, -apple-system, sans-serif;
       background:
-        radial-gradient(circle at 15% 10%, rgba(0, 212, 255, 0.12), transparent 35%),
-        radial-gradient(circle at 85% 15%, rgba(245, 185, 66, 0.10), transparent 35%),
+        radial-gradient(circle at 15% 10%, rgba(0, 212, 255, 0.14), transparent 35%),
+        radial-gradient(circle at 85% 15%, rgba(245, 185, 66, 0.12), transparent 35%),
         var(--bg-main);
       color: var(--text-main);
       line-height: 1.6;
@@ -48,30 +79,30 @@
     header {
       position: sticky; top: 0; z-index: 100;
       backdrop-filter: blur(14px);
-      background: rgba(7, 11, 18, 0.86);
+      background: rgba(7, 11, 18, 0.9);
       border-bottom: 1px solid var(--border);
     }
 
     .nav {
       display: flex; justify-content: space-between; align-items: center;
-      height: 70px; gap: 12px; flex-wrap: wrap;
+      min-height: 70px; gap: 12px; flex-wrap: wrap; padding: 8px 0;
     }
 
     .brand {
       display: flex; align-items: center; gap: 10px;
-      font-weight: 800; font-size: 1.15rem; letter-spacing: -0.02em;
+      font-weight: 800; font-size: 1.2rem; letter-spacing: -0.02em;
       text-decoration: none; color: var(--text-main);
     }
     .brand span { color: var(--accent); }
 
-    .nav-right { display: flex; align-items: center; gap: 10px; }
+    .nav-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 
     .status-pill {
       display: inline-flex; align-items: center; gap: 8px;
       padding: 6px 12px; border-radius: 999px;
-      background: rgba(34, 197, 94, 0.12);
-      border: 1px solid rgba(34, 197, 94, 0.35);
-      color: #86efac; font-size: 0.78rem; font-weight: 600;
+      background: rgba(34, 197, 94, 0.14);
+      border: 1px solid rgba(34, 197, 94, 0.4);
+      color: #bbf7d0; font-size: 0.78rem; font-weight: 600;
     }
 
     .dot {
@@ -89,35 +120,43 @@
       border: 1px solid var(--border); background: var(--bg-surface);
     }
     .lang-btn {
-      padding: 6px 11px; border: none; background: transparent;
+      padding: 6px 12px; border: none; background: transparent;
       color: var(--text-muted); font-weight: 700; font-size: 0.78rem; cursor: pointer;
     }
     .lang-btn.active { background: var(--accent-soft); color: var(--accent); }
 
     .hero {
-      padding: 52px 0 32px;
-      display: grid; grid-template-columns: 1.15fr 0.85fr;
+      padding: 48px 0 28px;
+      display: grid; grid-template-columns: 1.12fr 0.88fr;
       gap: 28px; align-items: start;
     }
 
     .badge {
       display: inline-flex; align-items: center; gap: 8px;
-      font-size: 0.78rem; font-weight: 600; text-transform: uppercase;
+      font-size: 0.78rem; font-weight: 700; text-transform: uppercase;
       letter-spacing: 0.08em; color: var(--gold);
-      background: var(--gold-soft); border: 1px solid rgba(245, 185, 66, 0.3);
+      background: var(--gold-soft); border: 1px solid rgba(245, 185, 66, 0.35);
       padding: 6px 14px; border-radius: 999px; margin-bottom: 16px;
     }
 
     h1 {
-      font-size: clamp(2rem, 4vw, 3.1rem);
-      line-height: 1.12; font-weight: 800; letter-spacing: -0.03em; margin-bottom: 14px;
+      font-size: clamp(2.1rem, 4vw, 3.15rem);
+      line-height: 1.1; font-weight: 800; letter-spacing: -0.03em; margin-bottom: 14px;
     }
     h1 .highlight { color: var(--accent); }
     h1 .gold { color: var(--gold); }
 
-    .hero p {
-      color: var(--text-muted); font-size: 1rem; max-width: 560px; margin-bottom: 22px;
+    .hero p { color: var(--text-muted); font-size: 1rem; max-width: 560px; margin-bottom: 18px; }
+
+    .trust-strip {
+      display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 22px;
+      font-size: 0.84rem; color: var(--text-main);
     }
+    .trust-chip {
+      padding: 7px 12px; border-radius: 10px;
+      background: var(--bg-surface); border: 1px solid var(--border);
+    }
+    .trust-chip a { color: var(--accent); text-decoration: none; font-weight: 600; }
 
     .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
 
@@ -143,25 +182,17 @@
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
     }
 
-    .cart-head {
-      display: flex; justify-content: space-between; align-items: center;
-      margin-bottom: 12px;
-    }
+    .cart-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
     .cart-count {
       background: var(--accent-soft); color: var(--accent);
       border: 1px solid var(--border-accent);
       padding: 3px 10px; border-radius: 999px; font-size: 0.78rem; font-weight: 700;
     }
 
-    .cart-items {
-      display: grid; gap: 10px; max-height: 250px; overflow-y: auto;
-      margin-bottom: 14px; padding-right: 2px;
-    }
-
+    .cart-items { display: grid; gap: 10px; max-height: 240px; overflow-y: auto; margin-bottom: 14px; }
     .cart-item {
       display: flex; justify-content: space-between; align-items: center; gap: 10px;
-      padding: 12px; border-radius: 12px;
-      background: var(--bg-main); border: 1px solid var(--border);
+      padding: 12px; border-radius: 12px; background: var(--bg-main); border: 1px solid var(--border);
     }
     .cart-item-title { font-weight: 700; font-size: 0.9rem; }
     .cart-item-sub { font-size: 0.78rem; color: var(--text-muted); }
@@ -177,16 +208,12 @@
     }
 
     .empty-cart {
-      text-align: center; padding: 20px; border-radius: 12px;
-      border: 1px dashed var(--border); color: var(--text-muted); font-size: 0.88rem;
-      margin-bottom: 14px;
+      text-align: center; padding: 18px; border-radius: 12px;
+      border: 1px dashed var(--border); color: var(--text-muted); font-size: 0.88rem; margin-bottom: 14px;
     }
 
     .field { margin-bottom: 11px; }
-    .field label {
-      display: flex; justify-content: space-between;
-      font-size: 0.8rem; color: var(--text-muted); margin-bottom: 5px;
-    }
+    .field label { display: flex; justify-content: space-between; font-size: 0.82rem; color: var(--text-muted); margin-bottom: 5px; }
     .field input, .field select {
       width: 100%; padding: 10px 13px; border-radius: var(--radius-sm);
       border: 1px solid var(--border); background: var(--bg-main);
@@ -196,39 +223,31 @@
 
     .payment-box {
       margin: 10px 0 12px; padding: 13px; border-radius: 12px;
-      background: rgba(0, 212, 255, 0.06);
-      border: 1px solid rgba(0, 212, 255, 0.24);
+      background: rgba(0, 212, 255, 0.07); border: 1px solid rgba(0, 212, 255, 0.28);
     }
-    .payment-box-head {
-      display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 4px;
-    }
-    .payment-box-title {
-      font-size: 0.75rem; font-weight: 700; text-transform: uppercase;
-      letter-spacing: 0.05em; color: var(--accent);
-    }
+    .payment-box-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 4px; }
+    .payment-box-title { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--accent); }
     .copy-mini {
       padding: 4px 10px; border-radius: 8px; border: 1px solid var(--border-accent);
-      background: var(--bg-surface-2); color: var(--text-main);
-      font-size: 0.74rem; font-weight: 600; cursor: pointer;
+      background: var(--bg-surface-2); color: var(--text-main); font-size: 0.74rem; font-weight: 600; cursor: pointer;
     }
     .payment-detail { font-size: 0.88rem; word-break: break-word; }
-    .payment-note { font-size: 0.75rem; color: var(--text-muted); margin-top: 3px; }
+    .payment-note { font-size: 0.76rem; color: var(--text-muted); margin-top: 3px; }
 
     .total-box {
       padding: 14px 16px; border-radius: 12px;
-      background: rgba(245, 185, 66, 0.08);
-      border: 1px solid rgba(245, 185, 66, 0.28);
+      background: rgba(245, 185, 66, 0.09); border: 1px solid rgba(245, 185, 66, 0.3);
       display: flex; justify-content: space-between; align-items: center; gap: 12px;
     }
     .total-box small { color: var(--text-muted); display: block; font-size: 0.76rem; }
     .total-usdt { font-size: 1.4rem; font-weight: 800; color: var(--gold); text-align: right; }
-    .total-bs { font-size: 0.82rem; color: #cbd5e1; text-align: right; }
+    .total-bs { font-size: 0.82rem; color: #e2e8f0; text-align: right; }
 
     .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
     .full-btn { width: 100%; margin-top: 8px; }
 
-    section { padding: 38px 0; }
-    .section-head { margin-bottom: 20px; }
+    section { padding: 36px 0; }
+    .section-head { margin-bottom: 18px; }
     .section-head h2 { font-size: 1.6rem; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 4px; }
     .section-head p { color: var(--text-muted); font-size: 0.94rem; }
 
@@ -241,13 +260,10 @@
     .card:hover { border-color: var(--border-accent); transform: translateY(-2px); }
 
     .card-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
-    .tag {
-      font-size: 0.72rem; font-weight: 700; padding: 4px 10px;
-      border-radius: 999px; text-transform: uppercase; letter-spacing: 0.05em;
-    }
+    .tag { font-size: 0.72rem; font-weight: 700; padding: 4px 10px; border-radius: 999px; text-transform: uppercase; letter-spacing: 0.05em; }
     .tag-blue { background: var(--accent-soft); color: var(--accent); }
     .tag-gold { background: var(--gold-soft); color: var(--gold); }
-    .tag-green { background: rgba(34, 197, 94, 0.14); color: #86efac; }
+    .tag-green { background: rgba(34, 197, 94, 0.14); color: #bbf7d0; }
 
     .price-big { font-size: 1.85rem; font-weight: 800; margin: 6px 0 2px; }
     .price-big span { font-size: 0.88rem; color: var(--text-muted); font-weight: 500; }
@@ -255,28 +271,24 @@
 
     .add-row { display: flex; gap: 10px; margin-top: 14px; }
     .add-row input {
-      width: 90px; padding: 10px 12px; border-radius: var(--radius-sm);
+      width: 92px; padding: 10px 12px; border-radius: var(--radius-sm);
       border: 1px solid var(--border); background: var(--bg-main);
       color: var(--text-main); font-size: 0.95rem;
     }
 
     .payments { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
-    .pay-pill {
-      padding: 9px 15px; border-radius: 12px;
-      background: var(--bg-surface-2); border: 1px solid var(--border);
-      font-weight: 600; font-size: 0.88rem;
-    }
+    .pay-pill { padding: 9px 15px; border-radius: 12px; background: var(--bg-surface-2); border: 1px solid var(--border); font-weight: 600; font-size: 0.88rem; }
 
     footer {
-      margin-top: 28px; padding: 26px 0 40px;
-      border-top: 1px solid var(--border);
+      margin-top: 28px; padding: 26px 0 40px; border-top: 1px solid var(--border);
       display: flex; justify-content: space-between; align-items: center;
       flex-wrap: wrap; gap: 12px; color: var(--text-muted); font-size: 0.85rem;
     }
+    footer a { color: var(--accent); text-decoration: none; }
 
     @media (max-width: 900px) {
       .hero, .grid-2, .contact-grid { grid-template-columns: 1fr; }
-      .hero { padding-top: 32px; }
+      .hero { padding-top: 30px; }
     }
   </style>
 </head>
@@ -308,9 +320,17 @@
         <p data-i18n="heroDesc">
           Add packs for Genesis or Nemesis to your cart, check totals in USDT and VES, copy payment details, and send your order straight to WhatsApp or Facebook.
         </p>
+
+        <div class="trust-strip">
+          <div class="trust-chip mono">WhatsApp: <a href="https://wa.me/584123183549" target="_blank" rel="noopener noreferrer">+58 412-3183549</a></div>
+          <div class="trust-chip mono" id="rate-chip">1 USDT = 1.111,50 VES</div>
+          <div class="trust-chip" data-i18n="directTrust">Direct trade · No middlemen</div>
+        </div>
+
         <div class="hero-actions">
           <a href="#store" class="btn btn-primary" data-i18n="ctaStore">Browse servers</a>
           <a href="#cart" class="btn btn-outline" data-i18n="ctaCart">Go to cart</a>
+          <a id="fb-profile-link" href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Facebook</a>
         </div>
       </div>
 
@@ -368,7 +388,7 @@
 
         <div class="contact-grid">
           <a id="ws-link" class="btn btn-ws" href="#" target="_blank" rel="noopener noreferrer">WhatsApp</a>
-          <a id="fb-link" class="btn btn-fb" href="#" target="_blank" rel="noopener noreferrer" onclick="copyOrderSilent()">Facebook</a>
+          <a id="fb-link" class="btn btn-fb" href="#" target="_blank" rel="noopener noreferrer" onclick="copyOrderSilent()">Messenger</a>
         </div>
 
         <button type="button" class="btn btn-outline full-btn" onclick="copyOrder()" data-i18n="copyOrder">
@@ -427,19 +447,19 @@
       </div>
       <div class="card">
         <div class="payments">
-          <span class="pay-pill">BS</span>
+          <span class="pay-pill">BS (BNC · 04123183549 · CI 23.469.317)</span>
+          <span class="pay-pill">Pago Movil (BNC)</span>
+          <span class="pay-pill">Usdt / Binance (osneyblogs@gmail.com)</span>
+          <span class="pay-pill">Paypal (osneyfv@gmail.com)</span>
           <span class="pay-pill">Nequi</span>
-          <span class="pay-pill">Usdt / Binance</span>
           <span class="pay-pill">Zinli</span>
           <span class="pay-pill">Wester</span>
-          <span class="pay-pill">Pago Movil</span>
-          <span class="pay-pill">Paypal</span>
         </div>
       </div>
     </section>
 
     <footer>
-      <div>© 2026 <strong style="color:var(--text-main);">OSNEYDEV</strong> · Minibia (Genesis &amp; Nemesis) · <span class="mono">+58 412-3183549</span></div>
+      <div>© 2026 <strong style="color:var(--text-main);">OSNEYDEV</strong> · Minibia (Genesis &amp; Nemesis) · <a href="https://wa.me/584123183549" target="_blank" rel="noopener noreferrer">+58 412-3183549</a></div>
       <div class="mono" style="color:var(--accent);">Cabimas, Venezuela</div>
     </footer>
   </main>
@@ -448,9 +468,10 @@
     // =========================================================================
     // QUICK CONFIG — EDIT ONLY HERE
     // =========================================================================
-    const TASA_BS_POR_USDT = 1111.50;
-    const WHATSAPP_NUMBER  = '584123183549';
-    const FACEBOOK_USER    = 'tu.usuario';
+    const TASA_BS_POR_USDT     = 1111.50;
+    const WHATSAPP_NUMBER      = '584123183549';
+    const FACEBOOK_USER        = 'tu.usuario';
+    const FACEBOOK_PROFILE_URL = 'https://www.facebook.com/';
 
     const SERVERS = {
       genesis: { en: 'Genesis', es: 'Génesis', pricePerKK: 15.00 },
@@ -509,10 +530,12 @@
 
     const I18N = {
       en: {
+        pageTitle: 'OSNEYDEV | Minibia KKs Store — Genesis & Nemesis',
         status: 'Instant delivery after payment check',
         badge: 'Minibia · Genesis & Nemesis',
         heroTitle: 'Buy <span class="gold">KKs</span> fast &amp; directly in <span class="highlight">Minibia</span>',
         heroDesc: 'Add packs for Genesis or Nemesis to your cart, check totals in USDT and VES, copy payment details, and send your order straight to WhatsApp or Facebook.',
+        directTrust: 'Direct trade · No middlemen',
         ctaStore: 'Browse servers',
         ctaCart: 'Go to cart',
         cartTitle: 'Shopping Cart',
@@ -536,10 +559,12 @@
         copiedFb: 'Order copied. Paste it in Facebook Messenger.'
       },
       es: {
+        pageTitle: 'OSNEYDEV | Tienda de KKs Minibia — Génesis & Némesis',
         status: 'Entrega inmediata tras validar pago',
         badge: 'Minibia · Génesis & Némesis',
         heroTitle: 'Compra <span class="gold">KKs</span> rápido y directo en <span class="highlight">Minibia</span>',
         heroDesc: 'Agrega KKs de Génesis o Némesis al carrito, revisa el total en USDT y Bs., copia los datos de pago y envía tu pedido a WhatsApp o Facebook.',
+        directTrust: 'Trato directo · Sin intermediarios',
         ctaStore: 'Ver servidores',
         ctaCart: 'Ir al carrito',
         cartTitle: 'Carrito de compra',
@@ -585,6 +610,7 @@
       currentLang = lang;
       localStorage.setItem('osney_lang', lang);
       document.documentElement.lang = lang;
+      document.title = I18N[lang].pageTitle;
       document.getElementById('btn-en').classList.toggle('active', lang === 'en');
       document.getElementById('btn-es').classList.toggle('active', lang === 'es');
 
@@ -598,8 +624,10 @@
         if (dict[key]) el.innerHTML = dict[key];
       });
 
+      document.getElementById('rate-chip').textContent = `1 USDT = ${formatBs(TASA_BS_POR_USDT)} VES`;
       document.getElementById('bs-per-kk-genesis').textContent = `≈ ${formatBs(SERVERS.genesis.pricePerKK * TASA_BS_POR_USDT)} VES`;
       document.getElementById('bs-per-kk-nemesis').textContent = `≈ ${formatBs(SERVERS.nemesis.pricePerKK * TASA_BS_POR_USDT)} VES`;
+      document.getElementById('fb-profile-link').href = FACEBOOK_PROFILE_URL;
       renderCart();
     }
 
@@ -706,7 +734,9 @@
       document.getElementById('copy-account-btn').style.display = payMeta.copyable ? 'inline-block' : 'none';
 
       const msg = encodeURIComponent(buildOrderMessage());
-      document.getElementById('ws-link').href = `https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`;
+      const wsLink = document.getElementById('ws-link');
+      wsLink.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`;
+      wsLink.style.opacity = cart.length ? '1' : '0.75';
       document.getElementById('fb-link').href = `https://m.me/${FACEBOOK_USER}`;
     }
 
