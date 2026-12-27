@@ -19,21 +19,16 @@
       --gold: #f5b942;
       --gold-soft: rgba(245, 185, 66, 0.12);
       --green: #22c55e;
+      --ws-green: #25d366;
+      --fb-blue: #1877f2;
       --text-main: #f1f5f9;
       --text-muted: #94a3b8;
       --radius: 16px;
       --radius-sm: 10px;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
 
     body {
       font-family: 'Inter', system-ui, -apple-system, sans-serif;
@@ -46,478 +41,201 @@
       min-height: 100vh;
     }
 
-    .mono {
-      font-family: 'Fira Code', monospace;
-    }
+    .mono { font-family: 'Fira Code', monospace; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
 
-    .container {
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 0 20px;
-    }
-
-    /* NAVBAR */
     header {
-      position: sticky;
-      top: 0;
-      z-index: 100;
+      position: sticky; top: 0; z-index: 100;
       backdrop-filter: blur(14px);
-      background: rgba(7, 11, 18, 0.82);
+      background: rgba(7, 11, 18, 0.85);
       border-bottom: 1px solid var(--border);
     }
 
     .nav {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      height: 70px;
-      gap: 16px;
+      display: flex; justify-content: space-between; align-items: center;
+      height: 70px; gap: 16px;
     }
 
     .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-weight: 800;
-      font-size: 1.15rem;
-      letter-spacing: -0.02em;
-      text-decoration: none;
-      color: var(--text-main);
+      display: flex; align-items: center; gap: 10px;
+      font-weight: 800; font-size: 1.15rem; letter-spacing: -0.02em;
+      text-decoration: none; color: var(--text-main);
     }
-
-    .brand span {
-      color: var(--accent);
-    }
+    .brand span { color: var(--accent); }
 
     .status-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 12px;
-      border-radius: 999px;
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 12px; border-radius: 999px;
       background: rgba(34, 197, 94, 0.12);
       border: 1px solid rgba(34, 197, 94, 0.35);
-      color: #86efac;
-      font-size: 0.78rem;
-      font-weight: 600;
+      color: #86efac; font-size: 0.78rem; font-weight: 600;
     }
 
     .dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--green);
-      box-shadow: 0 0 10px var(--green);
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--green); box-shadow: 0 0 10px var(--green);
       animation: pulse 1.8s infinite;
     }
-
     @keyframes pulse {
       0%, 100% { opacity: 1; transform: scale(1); }
       50% { opacity: 0.4; transform: scale(0.9); }
     }
 
-    /* HERO */
     .hero {
-      padding: 64px 0 40px;
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 32px;
-      align-items: center;
+      padding: 56px 0 36px;
+      display: grid; grid-template-columns: 1.1fr 0.9fr;
+      gap: 32px; align-items: center;
     }
 
     .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 0.78rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--gold);
-      background: var(--gold-soft);
-      border: 1px solid rgba(245, 185, 66, 0.3);
-      padding: 6px 14px;
-      border-radius: 999px;
-      margin-bottom: 18px;
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 0.78rem; font-weight: 600; text-transform: uppercase;
+      letter-spacing: 0.08em; color: var(--gold);
+      background: var(--gold-soft); border: 1px solid rgba(245, 185, 66, 0.3);
+      padding: 6px 14px; border-radius: 999px; margin-bottom: 18px;
     }
 
     h1 {
       font-size: clamp(2.1rem, 4.2vw, 3.2rem);
-      line-height: 1.12;
-      font-weight: 800;
-      letter-spacing: -0.03em;
-      margin-bottom: 16px;
+      line-height: 1.12; font-weight: 800; letter-spacing: -0.03em; margin-bottom: 16px;
     }
-
-    h1 .highlight {
-      color: var(--accent);
-    }
-
-    h1 .gold {
-      color: var(--gold);
-    }
+    h1 .highlight { color: var(--accent); }
+    h1 .gold { color: var(--gold); }
 
     .hero p {
-      color: var(--text-muted);
-      font-size: 1.05rem;
-      max-width: 540px;
-      margin-bottom: 26px;
+      color: var(--text-muted); font-size: 1.02rem; max-width: 540px; margin-bottom: 24px;
     }
 
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
 
     .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 13px 22px;
-      border-radius: var(--radius-sm);
-      font-weight: 600;
-      font-size: 0.95rem;
-      text-decoration: none;
-      cursor: pointer;
-      border: 1px solid transparent;
-      transition: 0.2s ease;
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 12px 20px; border-radius: var(--radius-sm);
+      font-weight: 600; font-size: 0.92rem; text-decoration: none;
+      cursor: pointer; border: 1px solid transparent; transition: 0.2s ease;
     }
+    .btn-primary { background: var(--accent); color: #031018; }
+    .btn-primary:hover { filter: brightness(1.08); transform: translateY(-1px); }
+    .btn-ws { background: var(--ws-green); color: #05210f; }
+    .btn-ws:hover { filter: brightness(1.06); transform: translateY(-1px); }
+    .btn-fb { background: var(--fb-blue); color: #ffffff; }
+    .btn-fb:hover { filter: brightness(1.08); transform: translateY(-1px); }
+    .btn-outline { background: var(--bg-surface); color: var(--text-main); border-color: var(--border); }
+    .btn-outline:hover { border-color: var(--border-accent); background: var(--bg-surface-2); }
 
-    .btn-primary {
-      background: var(--accent);
-      color: #031018;
-    }
-
-    .btn-primary:hover {
-      filter: brightness(1.08);
-      transform: translateY(-1px);
-    }
-
-    .btn-outline {
-      background: var(--bg-surface);
-      color: var(--text-main);
-      border-color: var(--border);
-    }
-
-    .btn-outline:hover {
-      border-color: var(--border-accent);
-      background: var(--bg-surface-2);
-    }
-
-    /* CALCULATOR CARD */
     .calc-card {
       background: linear-gradient(180deg, var(--bg-surface) 0%, #0b111c 100%);
       border: 1px solid var(--border-accent);
-      border-radius: var(--radius);
-      padding: 26px;
+      border-radius: var(--radius); padding: 26px;
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
     }
-
-    .calc-card h2 {
-      font-size: 1.15rem;
-      margin-bottom: 4px;
-    }
-
-    .calc-sub {
-      font-size: 0.85rem;
-      color: var(--text-muted);
-      margin-bottom: 18px;
-    }
+    .calc-card h2 { font-size: 1.15rem; margin-bottom: 4px; }
+    .calc-sub { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 16px; }
 
     .server-tabs {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      background: var(--bg-main);
-      padding: 5px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      margin-bottom: 18px;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+      background: var(--bg-main); padding: 5px; border-radius: 12px;
+      border: 1px solid var(--border); margin-bottom: 16px;
     }
-
     .tab-btn {
-      padding: 10px;
-      border: none;
-      border-radius: 8px;
-      background: transparent;
-      color: var(--text-muted);
-      font-weight: 700;
-      font-size: 0.9rem;
-      cursor: pointer;
-      transition: 0.2s;
+      padding: 10px; border: none; border-radius: 8px; background: transparent;
+      color: var(--text-muted); font-weight: 700; font-size: 0.9rem;
+      cursor: pointer; transition: 0.2s;
     }
-
     .tab-btn.active {
-      background: var(--accent-soft);
-      color: var(--accent);
+      background: var(--accent-soft); color: var(--accent);
       border: 1px solid var(--border-accent);
     }
 
-    .field {
-      margin-bottom: 14px;
-    }
-
+    .field { margin-bottom: 12px; }
     .field label {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.82rem;
-      color: var(--text-muted);
-      margin-bottom: 6px;
+      display: flex; justify-content: space-between;
+      font-size: 0.82rem; color: var(--text-muted); margin-bottom: 6px;
     }
-
-    .field input,
-    .field select {
-      width: 100%;
-      padding: 12px 14px;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--border);
-      background: var(--bg-main);
-      color: var(--text-main);
-      font-size: 1rem;
-      font-family: inherit;
-      outline: none;
+    .field input, .field select {
+      width: 100%; padding: 11px 14px; border-radius: var(--radius-sm);
+      border: 1px solid var(--border); background: var(--bg-main);
+      color: var(--text-main); font-size: 0.98rem; font-family: inherit; outline: none;
     }
-
-    .field input:focus,
-    .field select:focus {
-      border-color: var(--accent);
-    }
+    .field input:focus, .field select:focus { border-color: var(--accent); }
 
     .calc-result {
-      margin-top: 16px;
-      padding: 16px;
-      border-radius: 12px;
+      margin-top: 14px; padding: 14px 16px; border-radius: 12px;
       background: rgba(245, 185, 66, 0.08);
       border: 1px solid rgba(245, 185, 66, 0.28);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    }
+    .calc-result small { color: var(--text-muted); display: block; font-size: 0.78rem; }
+    .calc-total { font-size: 1.45rem; font-weight: 800; color: var(--gold); text-align: right; }
+    .calc-bs { font-size: 0.82rem; color: #cbd5e1; text-align: right; }
+
+    .delivery-note {
+      margin-top: 10px; font-size: 0.78rem; color: var(--text-muted);
+      text-align: center;
     }
 
-    .calc-result small {
-      color: var(--text-muted);
-      display: block;
-      font-size: 0.78rem;
+    .contact-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px;
     }
+    .full-btn { width: 100%; margin-top: 10px; }
 
-    .calc-total {
-      font-size: 1.55rem;
-      font-weight: 800;
-      color: var(--gold);
-    }
+    section { padding: 40px 0; }
+    .section-head { margin-bottom: 22px; }
+    .section-head h2 { font-size: 1.65rem; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 6px; }
+    .section-head p { color: var(--text-muted); font-size: 0.95rem; }
 
-    .full-btn {
-      width: 100%;
-      margin-top: 14px;
-    }
-
-    .action-stack {
-      display: grid;
-      gap: 10px;
-      margin-top: 14px;
-    }
-
-    .action-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-
-    .btn-ws {
-      background: #25d366;
-      color: #041b0c;
-    }
-
-    .btn-ws:hover {
-      filter: brightness(1.08);
-      transform: translateY(-1px);
-    }
-
-    .btn-fb {
-      background: #1877f2;
-      color: #ffffff;
-    }
-
-    .btn-fb:hover {
-      filter: brightness(1.08);
-      transform: translateY(-1px);
-    }
-
-    .btn-copy-sm {
-      padding: 10px 14px;
-      font-size: 0.85rem;
-      background: var(--bg-surface-2);
-      color: var(--text-muted);
-      border: 1px solid var(--border);
-    }
-
-    .btn-copy-sm:hover {
-      color: var(--text-main);
-      border-color: var(--border-accent);
-    }
-
-    /* SECTIONS */
-    section {
-      padding: 44px 0;
-    }
-
-    .section-head {
-      margin-bottom: 24px;
-    }
-
-    .section-head h2 {
-      font-size: 1.65rem;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      margin-bottom: 6px;
-    }
-
-    .section-head p {
-      color: var(--text-muted);
-      font-size: 0.95rem;
-    }
-
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 20px;
-    }
-
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 20px;
-    }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
 
     .card {
-      background: var(--bg-surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 24px;
-      transition: 0.25s ease;
+      background: var(--bg-surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 24px; transition: 0.25s ease;
     }
-
-    .card:hover {
-      border-color: var(--border-accent);
-      transform: translateY(-2px);
-    }
+    .card:hover { border-color: var(--border-accent); transform: translateY(-2px); }
 
     .card-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 14px;
+      display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;
     }
 
     .tag {
-      font-size: 0.72rem;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 999px;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
+      font-size: 0.72rem; font-weight: 700; padding: 4px 10px;
+      border-radius: 999px; text-transform: uppercase; letter-spacing: 0.05em;
     }
+    .tag-blue { background: var(--accent-soft); color: var(--accent); }
+    .tag-gold { background: var(--gold-soft); color: var(--gold); }
+    .tag-green { background: rgba(34, 197, 94, 0.14); color: #86efac; }
 
-    .tag-blue {
-      background: var(--accent-soft);
-      color: var(--accent);
-    }
+    .price-big { font-size: 1.9rem; font-weight: 800; color: var(--text-main); margin: 8px 0 4px; }
+    .price-big span { font-size: 0.9rem; color: var(--text-muted); font-weight: 500; }
+    .price-bs-sub { font-size: 0.85rem; color: var(--gold); margin-bottom: 12px; }
 
-    .tag-gold {
-      background: var(--gold-soft);
-      color: var(--gold);
-    }
+    .list { list-style: none; display: grid; gap: 8px; color: var(--text-muted); font-size: 0.9rem; }
+    .list li::before { content: "✓ "; color: var(--accent); font-weight: 700; }
 
-    .tag-green {
-      background: rgba(34, 197, 94, 0.14);
-      color: #86efac;
-    }
-
-    .price-big {
-      font-size: 2rem;
-      font-weight: 800;
-      color: var(--text-main);
-      margin: 8px 0 12px;
-    }
-
-    .price-big span {
-      font-size: 0.9rem;
-      color: var(--text-muted);
-      font-weight: 500;
-    }
-
-    .list {
-      list-style: none;
-      display: grid;
-      gap: 8px;
-      color: var(--text-muted);
-      font-size: 0.9rem;
-    }
-
-    .list li::before {
-      content: "✓ ";
-      color: var(--accent);
-      font-weight: 700;
-    }
-
-    /* STEPS */
     .step-num {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
-      background: var(--accent-soft);
-      color: var(--accent);
-      font-weight: 800;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
+      width: 34px; height: 34px; border-radius: 10px;
+      background: var(--accent-soft); color: var(--accent);
+      font-weight: 800; display: inline-flex; align-items: center; justify-content: center;
       margin-bottom: 12px;
     }
 
-    /* PAYMENT PILLS */
-    .payments {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 12px;
-    }
-
+    .payments { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
     .pay-pill {
-      padding: 10px 16px;
-      border-radius: 12px;
-      background: var(--bg-surface-2);
-      border: 1px solid var(--border);
-      font-weight: 600;
-      font-size: 0.9rem;
-      color: var(--text-main);
+      padding: 10px 16px; border-radius: 12px;
+      background: var(--bg-surface-2); border: 1px solid var(--border);
+      font-weight: 600; font-size: 0.9rem; color: var(--text-main);
     }
 
-    /* FOOTER */
     footer {
-      margin-top: 32px;
-      padding: 28px 0 42px;
+      margin-top: 32px; padding: 28px 0 42px;
       border-top: 1px solid var(--border);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
-      color: var(--text-muted);
-      font-size: 0.85rem;
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 12px; color: var(--text-muted); font-size: 0.85rem;
     }
 
     @media (max-width: 860px) {
-      .hero,
-      .grid-2,
-      .grid-3 {
-        grid-template-columns: 1fr;
-      }
-      .hero {
-        padding-top: 40px;
-      }
+      .hero, .grid-2, .grid-3, .contact-grid { grid-template-columns: 1fr; }
+      .hero { padding-top: 36px; }
     }
   </style>
 </head>
@@ -528,13 +246,12 @@
       <a href="#" class="brand">OSNEY<span>DEV</span></a>
       <div class="status-pill">
         <span class="dot"></span>
-        Pedidos Abiertos · Entrega hasta 6h hábiles
+        Entrega hasta 6h hábiles
       </div>
     </div>
   </header>
 
   <main class="container">
-    <!-- HERO + CALCULADORA -->
     <div class="hero">
       <div>
         <div class="badge">Minibia · Génesis &amp; Némesis</div>
@@ -543,9 +260,9 @@
           <span class="highlight">Minibia</span>
         </h1>
         <p>
-          Entrega inmediata dentro del juego en los servidores <strong>Génesis</strong> y
-          <strong>Némesis</strong>. Trato directo, sin intermediarios y con cotización
-          transparente en tiempo real.
+          Trato directo en los servidores <strong>Génesis</strong> y <strong>Némesis</strong>.
+          Cotiza tu pedido en <strong>USDT</strong> o <strong>Bs.</strong> y abre el chat de
+          WhatsApp o Facebook con tu mensaje ya listo.
         </p>
         <div class="hero-actions">
           <a href="#precios" class="btn btn-primary">Ver servidores y precios</a>
@@ -556,7 +273,7 @@
       <!-- CALCULADORA EN VIVO -->
       <aside class="calc-card" id="cotizar">
         <h2>Calculadora de KKs</h2>
-        <p class="calc-sub">Elige el servidor y la cantidad para generar tu pedido.</p>
+        <p class="calc-sub">Elige servidor, cantidad y método de pago.</p>
 
         <div class="server-tabs" role="tablist">
           <button class="tab-btn active" type="button" onclick="selectServer('genesis', this)">Génesis</button>
@@ -568,18 +285,18 @@
             <span>Cantidad (KKs)</span>
             <span class="mono" id="rate-label">15.00 USDT / 1 KK</span>
           </label>
-          <input type="number" id="amount" min="1" step="1" value="10" oninput="updateCalc()" />
+          <input type="number" id="amount" min="1" step="1" value="1" oninput="updateCalc()" />
         </div>
 
         <div class="field">
           <label for="payment"><span>Método de pago</span></label>
           <select id="payment" onchange="updateCalc()">
+            <option value="Usdt / Binance">Usdt / Binance</option>
+            <option value="Pago Movil">Pago Movil</option>
             <option value="BS">BS</option>
             <option value="Nequi">Nequi</option>
-            <option value="Usdt / Binance" selected>Usdt / Binance</option>
             <option value="Zinli">Zinli</option>
             <option value="Wester">Wester</option>
-            <option value="Pago Movil">Pago Movil</option>
             <option value="Paypal">Paypal</option>
           </select>
         </div>
@@ -593,26 +310,28 @@
           <div>
             <small>Total estimado</small>
             <span class="mono" id="summary-server" style="font-size: 0.85rem; color: var(--text-main);">Minibia · Génesis</span>
+            <small class="mono" id="tasa-display" style="margin-top: 2px;">Tasa: 1110.00 Bs/USDT</small>
           </div>
-          <div class="calc-total mono" id="total-price">150.00 USDT</div>
+          <div>
+            <div class="calc-total mono" id="total-usdt">15.00 USDT</div>
+            <div class="calc-bs mono" id="total-bs">≈ 16,650.00 Bs.</div>
+          </div>
         </div>
-        <p style="font-size: 0.78rem; color: var(--text-muted); text-align: center; margin-top: 8px;">
-          Entrega estimada: hasta 6 horas hábiles tras confirmar el pago.
-        </p>
 
-        <div class="action-stack">
-          <div class="action-row">
-            <a id="ws-link" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-ws" onclick="return handleWhatsApp()">
-              WhatsApp
-            </a>
-            <button type="button" class="btn btn-fb" onclick="handleFacebook()">
-              Facebook
-            </button>
-          </div>
-          <button class="btn btn-copy-sm" type="button" onclick="copyOrder()">
-            Solo copiar mensaje del pedido
-          </button>
+        <p class="delivery-note">⏳ Entrega estimada: hasta <strong>6 horas hábiles</strong> tras confirmar el pago.</p>
+
+        <div class="contact-grid">
+          <a id="ws-link" class="btn btn-ws" href="#" target="_blank" rel="noopener noreferrer">
+            WhatsApp
+          </a>
+          <a id="fb-link" class="btn btn-fb" href="#" target="_blank" rel="noopener noreferrer" onclick="copyOrderSilent()">
+            Facebook
+          </a>
         </div>
+
+        <button class="btn btn-outline full-btn" type="button" onclick="copyOrder()">
+          Copiar mensaje del pedido
+        </button>
         <p id="copy-feedback" style="text-align:center; font-size:0.78rem; color:#86efac; margin-top:8px; min-height:18px;"></p>
       </aside>
     </div>
@@ -621,35 +340,37 @@
     <section id="precios">
       <div class="section-head">
         <h2>Servidores disponibles</h2>
-        <p>Tasa fija y transparente en ambos servidores.</p>
+        <p>Precios actualizados desde tu bloque de configuración al inicio del script.</p>
       </div>
 
       <div class="grid-2">
         <article class="card">
           <div class="card-top">
             <span class="tag tag-blue">Servidor Activo</span>
-            <span class="tag tag-green">Entrega hasta 6h hábiles</span>
+            <span class="tag tag-green">Hasta 6h hábiles</span>
           </div>
           <h3>Minibia — Génesis</h3>
-          <div class="price-big mono">15 USDT <span>/ 1 KK</span></div>
+          <div class="price-big mono" id="card-price-genesis">15.00 <span>USDT / 1 KK</span></div>
+          <div class="price-bs-sub mono" id="card-bs-genesis">≈ 16,650.00 Bs.</div>
           <ul class="list">
             <li>Entrega directa cara a cara o por banco/correo.</li>
-            <li>Descuentos disponibles por compras al mayor.</li>
-            <li>Entrega coordinada en un plazo de hasta 6 horas hábiles tras confirmar el pago.</li>
+            <li>Trato directo y verificación antes de pagar.</li>
+            <li>Tiempo de entrega: hasta 6 horas hábiles tras confirmar el pago.</li>
           </ul>
         </article>
 
         <article class="card">
           <div class="card-top">
             <span class="tag tag-gold">Servidor Activo</span>
-            <span class="tag tag-green">Entrega hasta 6h hábiles</span>
+            <span class="tag tag-green">Hasta 6h hábiles</span>
           </div>
           <h3>Minibia — Némesis</h3>
-          <div class="price-big mono">15 USDT <span>/ 1 KK</span></div>
+          <div class="price-big mono" id="card-price-nemesis">15.00 <span>USDT / 1 KK</span></div>
+          <div class="price-bs-sub mono" id="card-bs-nemesis">≈ 16,650.00 Bs.</div>
           <ul class="list">
             <li>Entrega segura en ciudad principal o punto acordado.</li>
-            <li>Stock actualizado diariamente para pedidos grandes o pequeños.</li>
-            <li>Entrega coordinada en un plazo de hasta 6 horas hábiles tras confirmar el pago.</li>
+            <li>Atención para pedidos pequeños y grandes.</li>
+            <li>Confirmación con captura de entrega.</li>
           </ul>
         </article>
       </div>
@@ -659,7 +380,7 @@
     <section id="como-comprar">
       <div class="section-head">
         <h2>Proceso de compra</h2>
-        <p>Tres pasos simples para recibir tus KKs sin complicaciones.</p>
+        <p>Tres pasos simples para recibir tus KKs.</p>
       </div>
 
       <div class="grid-3">
@@ -667,15 +388,15 @@
           <div class="step-num">1</div>
           <h3>Cotiza tu pedido</h3>
           <p style="color: var(--text-muted); font-size: 0.9rem; margin-top: 6px;">
-            Selecciona Génesis o Némesis en la calculadora, indica cuántas KKs necesitas y tu método de pago.
+            Elige Génesis o Némesis, la cantidad de KKs y tu método de pago preferido.
           </p>
         </div>
 
         <div class="card">
           <div class="step-num">2</div>
-          <h3>Confirma stock y paga</h3>
+          <h3>Confirma y paga</h3>
           <p style="color: var(--text-muted); font-size: 0.9rem; margin-top: 6px;">
-            Envía el mensaje con tu pedido para confirmarte disponibilidad y datos exactos de pago.
+            Pincha en WhatsApp o Facebook para enviarme tu pedido y confirmar los datos de pago.
           </p>
         </div>
 
@@ -683,7 +404,7 @@
           <div class="step-num">3</div>
           <h3>Recibe tus KKs</h3>
           <p style="color: var(--text-muted); font-size: 0.9rem; margin-top: 6px;">
-            Una vez verificado el pago, coordinamos y completamos la entrega en el juego en un plazo de hasta 6 horas hábiles al personaje que indicaste.
+            Una vez verificado el pago, entrego tus KKs en un plazo máximo de <strong>6 horas hábiles</strong>.
           </p>
         </div>
       </div>
@@ -703,25 +424,53 @@
     </section>
 
     <footer>
-      <div>© 2026 <strong style="color: var(--text-main);">OSNEYDEV</strong> · Comercio directo Minibia (Génesis &amp; Némesis)</div>
+      <div>© 2026 <strong style="color: var(--text-main);">OSNEYDEV</strong> · Minibia (Génesis &amp; Némesis)</div>
       <div class="mono" style="color: var(--accent);">Cabimas, Venezuela</div>
     </footer>
   </main>
 
   <script>
-    // =========================================================
-    // CONFIGURA AQUÍ TU CONTACTO DIRECTO (SOLO EDITA ESTO)
-    // =========================================================
-    const WHATSAPP_NUMBER = '584120000000'; // Ej: 584121234567 (código de país + número, sin + ni espacios)
-    const FACEBOOK_USER   = 'TU_USUARIO_FACEBOOK'; // Ej: osneydev (el usuario de tu perfil o página de Facebook)
+    // =========================================================================
+    // CONFIGURACIÓN RÁPIDA — EDITA SOLO AQUÍ
+    // =========================================================================
+    const TASA_BS_POR_USDT = 1110.00;       // <-- Cambia aquí tu tasa en Bs
+    const WHATSAPP_NUMBER  = '584120000000'; // <-- Tu número con código de país (sin + ni espacios)
+    const FACEBOOK_USER    = 'tu.usuario';   // <-- Tu usuario de Facebook / Messenger
 
-    // Precios por 1 KK en USDT
     const RATES = {
       genesis: { name: 'Génesis', pricePerKK: 15.00 },
       nemesis: { name: 'Némesis', pricePerKK: 15.00 }
     };
+    // =========================================================================
 
     let currentServer = 'genesis';
+
+    function formatBs(value) {
+      return value.toLocaleString('es-VE', {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+      });
+    }
+
+    function buildOrderMessage() {
+      const qty = Math.max(1, Number(document.getElementById('amount').value) || 1);
+      const payment = document.getElementById('payment').value;
+      const charName = document.getElementById('charName').value.trim() || 'Por indicar';
+      const info = RATES[currentServer];
+      const totalUsdt = qty * info.pricePerKK;
+      const totalBs = totalUsdt * TASA_BS_POR_USDT;
+
+      return (
+        `Hola, quiero comprar KKs en Minibia\n` +
+        `Servidor: ${info.name}\n` +
+        `Cantidad: ${qty} KK\n` +
+        `Total: ${totalUsdt.toFixed(2)} USDT\n` +
+        `Equivalente en Bs: ${formatBs(totalBs)} Bs. (Tasa: ${TASA_BS_POR_USDT.toFixed(2)})\n` +
+        `Método de pago: ${payment}\n` +
+        `Personaje: ${charName}\n` +
+        `Entrega: acepto plazo de hasta 6 horas hábiles tras confirmar el pago.`
+      );
+    }
 
     function selectServer(server, btn) {
       currentServer = server;
@@ -730,71 +479,46 @@
       updateCalc();
     }
 
-    function buildOrderMessage() {
-      const qty = Math.max(1, Number(document.getElementById('amount').value) || 1);
-      const payment = document.getElementById('payment').value;
-      const charName = document.getElementById('charName').value.trim() || 'Por indicar';
-      const info = RATES[currentServer];
-      const total = (qty * info.pricePerKK).toFixed(2);
-
-      return (
-        `Hola, quiero comprar KKs en Minibia\n` +
-        `Servidor: ${info.name}\n` +
-        `Cantidad: ${qty} KK\n` +
-        `Total estimado: ${total} USDT\n` +
-        `Método de pago: ${payment}\n` +
-        `Personaje: ${charName}\n` +
-        `(Entiendo el plazo de entrega de hasta 6 horas hábiles tras confirmar el pago)`
-      );
-    }
-
     function updateCalc() {
-      const qty = Math.max(1, Number(document.getElementById('amount').value) || 0);
+      const qty = Math.max(1, Number(document.getElementById('amount').value) || 1);
       const info = RATES[currentServer];
-      const total = qty * info.pricePerKK;
+      const totalUsdt = qty * info.pricePerKK;
+      const totalBs = totalUsdt * TASA_BS_POR_USDT;
 
+      // Actualizar calculadora
       document.getElementById('rate-label').textContent = `${info.pricePerKK.toFixed(2)} USDT / 1 KK`;
       document.getElementById('summary-server').textContent = `Minibia · ${info.name}`;
-      document.getElementById('total-price').textContent = `${total.toFixed(2)} USDT`;
+      document.getElementById('tasa-display').textContent = `Tasa: ${formatBs(TASA_BS_POR_USDT)} Bs/USDT`;
+      document.getElementById('total-usdt').textContent = `${totalUsdt.toFixed(2)} USDT`;
+      document.getElementById('total-bs').textContent = `≈ ${formatBs(totalBs)} Bs.`;
 
-      // Actualiza el enlace directo de WhatsApp en tiempo real
-      const encoded = encodeURIComponent(buildOrderMessage());
-      document.getElementById('ws-link').href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encoded}`;
-    }
+      // Actualizar tarjetas de servidores
+      document.getElementById('card-price-genesis').innerHTML = `${RATES.genesis.pricePerKK.toFixed(2)} <span>USDT / 1 KK</span>`;
+      document.getElementById('card-bs-genesis').textContent = `≈ ${formatBs(RATES.genesis.pricePerKK * TASA_BS_POR_USDT)} Bs.`;
+      document.getElementById('card-price-nemesis').innerHTML = `${RATES.nemesis.pricePerKK.toFixed(2)} <span>USDT / 1 KK</span>`;
+      document.getElementById('card-bs-nemesis').textContent = `≈ ${formatBs(RATES.nemesis.pricePerKK * TASA_BS_POR_USDT)} Bs.`;
 
-    function copyTextFallback(text) {
-      const textarea = document.createElement('textarea');
-      textarea.value = text;
-      textarea.style.position = 'fixed';
-      textarea.style.opacity = '0';
-      document.body.appendChild(textarea);
-      textarea.select();
-      const ok = document.execCommand('copy');
-      document.body.removeChild(textarea);
-      return ok;
+      // Actualizar links directos
+      const message = buildOrderMessage();
+      document.getElementById('ws-link').href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+      document.getElementById('fb-link').href = `https://m.me/${FACEBOOK_USER}`;
     }
 
     function copyOrder() {
       const message = buildOrderMessage();
-      const feedback = document.getElementById('copy-feedback');
-      const ok = copyTextFallback(message);
-      feedback.textContent = ok
-        ? 'Pedido copiado al portapapeles.'
-        : 'No se pudo copiar automáticamente, selecciona el texto.';
+      navigator.clipboard.writeText(message).then(() => {
+        document.getElementById('copy-feedback').textContent = 'Pedido copiado al portapapeles.';
+      }).catch(() => {
+        document.getElementById('copy-feedback').textContent = 'No se pudo copiar automáticamente; copia el mensaje desde WhatsApp.';
+      });
     }
 
-    function handleWhatsApp() {
-      updateCalc();
-      document.getElementById('copy-feedback').textContent = 'Abriendo WhatsApp con tu pedido...';
-      return true;
-    }
-
-    function handleFacebook() {
+    function copyOrderSilent() {
       const message = buildOrderMessage();
-      copyTextFallback(message);
-      document.getElementById('copy-feedback').textContent =
-        'Pedido copiado. Pégalo en el chat de Facebook Messenger.';
-      window.open(`https://m.me/${FACEBOOK_USER}`, '_blank', 'noopener,noreferrer');
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(message).catch(() => {});
+      }
+      document.getElementById('copy-feedback').textContent = 'Pedido copiado. Solo pégalo en el chat de Facebook.';
     }
 
     updateCalc();
