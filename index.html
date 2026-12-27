@@ -1,736 +1,87 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="es">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>OSNEYDEV | Minibia KKs Store — Genesis &amp; Nemesis</title>
-  <meta name="description" content="Direct Minibia KKs calculator for Genesis and Nemesis at 15 USDT/KK. Instant delivery after payment verification." />
-  <meta name="robots" content="index, follow" />
-  <link rel="canonical" href="https://osneyfuentes.github.io/osneypage/" />
-  <meta property="og:type" content="website" />
-  <meta property="og:title" content="OSNEYDEV | Minibia KKs Store (Genesis &amp; Nemesis)" />
-  <meta property="og:description" content="15 USDT / 1 KK · Live VES calculation, PayPal, Binance, and BNC Pago Móvil." />
-  <meta property="og:url" content="https://osneyfuentes.github.io/osneypage/" />
-  <meta property="og:image" content="https://osneyfuentes.github.io/osneypage/preview.png" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fira+Code:wght@400;600&display=swap" rel="stylesheet" />
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#080b12">
+  <meta name="description" content="Compra Minibia KKs para Genesis y Nemesis. Calcula tu pedido en USDT y VES y coordina tu entrega con OSNEYDEV.">
+  <meta property="og:type" content="website"><meta property="og:title" content="OSNEYDEV — Minibia KKs"><meta property="og:description" content="Minibia KKs para Genesis y Nemesis. Calcula tu pedido y coordina tu compra.">
+  <title>OSNEYDEV — Minibia KKs | Genesis & Nemesis</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
   <style>
-    :root {
-      --bg: #070b12;
-      --surface: #0e1522;
-      --surface-2: #152033;
-      --border: rgba(255, 255, 255, 0.09);
-      --border-hi: rgba(0, 212, 255, 0.45);
-      --accent: #00d4ff;
-      --accent-bg: rgba(0, 212, 255, 0.14);
-      --gold: #f5b942;
-      --gold-bg: rgba(245, 185, 66, 0.14);
-      --green: #22c55e;
-      --ws: #25d366;
-      --fb: #1877f2;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --r: 16px;
-      --r-sm: 10px;
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-    body {
-      font-family: 'Inter', system-ui, sans-serif;
-      background:
-        radial-gradient(circle at 12% 0%, rgba(0, 212, 255, 0.14), transparent 36%),
-        radial-gradient(circle at 88% 8%, rgba(245, 185, 66, 0.11), transparent 36%),
-        var(--bg);
-      color: var(--text);
-      min-height: 100vh;
-    }
-    .mono { font-family: 'Fira Code', monospace; }
-    .wrap { max-width: 1140px; margin: 0 auto; padding: 0 20px; }
-
-    header {
-      position: sticky; top: 0; z-index: 60;
-      backdrop-filter: blur(14px);
-      background: rgba(7, 11, 18, 0.88);
-      border-bottom: 1px solid var(--border);
-    }
-    .nav { display: flex; align-items: center; justify-content: space-between; height: 70px; gap: 12px; }
-    .brand { font-weight: 800; font-size: 1.2rem; color: var(--text); text-decoration: none; letter-spacing: -0.02em; }
-    .brand span { color: var(--accent); }
-    .nav-actions { display: flex; align-items: center; gap: 10px; }
-
-    .status-pill {
-      display: inline-flex; align-items: center; gap: 8px;
-      padding: 6px 12px; border-radius: 999px; font-size: 0.78rem; font-weight: 700;
-      background: rgba(34, 197, 94, 0.14); color: #86efac; border: 1px solid rgba(34, 197, 94, 0.35);
-    }
-    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); }
-
-    .lang { display: inline-flex; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; background: var(--surface); }
-    .lang button {
-      border: 0; background: transparent; color: var(--muted);
-      padding: 7px 11px; font-weight: 700; font-size: 0.78rem; cursor: pointer;
-    }
-    .lang button.active { background: var(--accent-bg); color: var(--accent); }
-
-    .hero {
-      padding: 40px 0 24px;
-      display: grid; grid-template-columns: 1.04fr 0.96fr;
-      gap: 28px; align-items: start;
-    }
-    h1 { font-size: clamp(2rem, 4vw, 3.05rem); line-height: 1.1; font-weight: 800; letter-spacing: -0.03em; margin: 12px 0 12px; }
-    h1 .gold { color: var(--gold); }
-    h1 .accent { color: var(--accent); }
-    .hero-sub { color: var(--muted); font-size: 0.98rem; margin-bottom: 16px; max-width: 550px; }
-
-    .meta-row { display: flex; flex-wrap: wrap; gap: 9px; font-size: 0.82rem; margin-bottom: 16px; }
-    .meta-item { background: var(--surface); border: 1px solid var(--border); padding: 7px 12px; border-radius: 10px; }
-    .meta-item a { color: var(--accent); text-decoration: none; font-weight: 600; }
-
-    .panel {
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: var(--r); padding: 18px 20px; margin-bottom: 16px;
-    }
-    .panel h2 { font-size: 1rem; font-weight: 800; margin-bottom: 10px; }
-    .pay-grid { display: flex; flex-wrap: wrap; gap: 8px; }
-    .pay-chip { padding: 7px 11px; border-radius: 10px; background: var(--surface-2); border: 1px solid var(--border); font-size: 0.8rem; font-weight: 600; }
-
-    .trust-list { list-style: none; display: grid; gap: 7px; font-size: 0.88rem; color: var(--muted); }
-    .trust-list li::before { content: "✓ "; color: var(--green); font-weight: 800; }
-
-    .calc-card {
-      background: linear-gradient(180deg, var(--surface) 0%, #0b111c 100%);
-      border: 1px solid var(--border-hi); border-radius: var(--r);
-      padding: 24px; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
-    }
-    .calc-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 12px; }
-    .calc-card h2 { font-size: 1.2rem; font-weight: 800; }
-    .calc-sub { font-size: 0.84rem; color: var(--muted); }
-
-    .server-tabs {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
-      background: var(--bg); padding: 5px; border-radius: 12px;
-      border: 1px solid var(--border); margin-bottom: 12px;
-    }
-    .tab-btn {
-      padding: 10px; border: 0; border-radius: 8px; background: transparent;
-      color: var(--muted); font-weight: 700; font-size: 0.9rem; cursor: pointer;
-    }
-    .tab-btn.active { background: var(--accent-bg); color: var(--accent); border: 1px solid var(--border-hi); }
-
-    .field { margin-bottom: 10px; }
-    .field label { display: flex; justify-content: space-between; font-size: 0.8rem; color: var(--muted); margin-bottom: 5px; }
-    .field input, .field select {
-      width: 100%; padding: 10px 12px; border-radius: var(--r-sm);
-      border: 1px solid var(--border); background: var(--bg); color: var(--text); font-size: 0.94rem; outline: none;
-    }
-    .field input:focus, .field select:focus { border-color: var(--accent); }
-
-    .quick-row { display: flex; gap: 7px; flex-wrap: wrap; margin-bottom: 12px; }
-    .chip-btn {
-      padding: 6px 10px; border-radius: 8px; border: 1px solid var(--border);
-      background: var(--surface-2); color: var(--text); font-weight: 700; font-size: 0.78rem; cursor: pointer;
-    }
-    .chip-btn:hover { border-color: var(--border-hi); color: var(--accent); }
-
-    .pay-card {
-      background: var(--accent-bg); border: 1px solid var(--border-hi);
-      border-radius: 12px; padding: 12px; margin-bottom: 12px;
-    }
-    .pay-card-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
-    .copy-sm {
-      padding: 4px 10px; border-radius: 7px; border: 1px solid var(--border-hi);
-      background: var(--surface-2); color: var(--text); font-size: 0.74rem; font-weight: 700; cursor: pointer;
-    }
-
-    .summary-box {
-      background: var(--gold-bg); border: 1px solid rgba(245, 185, 66, 0.35);
-      border-radius: 12px; padding: 14px; display: flex; justify-content: space-between; align-items: center;
-      margin-bottom: 8px;
-    }
-    .summary-box .big { font-size: 1.38rem; font-weight: 800; color: var(--gold); text-align: right; }
-    .summary-box .sub { font-size: 0.82rem; color: var(--text); text-align: right; }
-    .rate-note { font-size: 0.74rem; color: var(--muted); margin-bottom: 10px; }
-
-    .msg-preview {
-      width: 100%; min-height: 92px; resize: vertical; padding: 10px;
-      border-radius: 10px; border: 1px solid var(--border); background: var(--bg);
-      color: #cbd5e1; font-size: 0.76rem; margin-bottom: 10px;
-    }
-
-    .btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-      padding: 10px 14px; border-radius: var(--r-sm); border: 1px solid transparent;
-      font-weight: 700; font-size: 0.88rem; text-decoration: none; cursor: pointer; transition: 0.18s;
-    }
-    .btn-ws { background: var(--ws); color: #052210; }
-    .btn-fb { background: var(--fb); color: #fff; }
-    .btn-primary { background: var(--accent); color: #04121a; }
-    .btn-ghost { background: var(--surface-2); color: var(--text); border-color: var(--border); }
-    .checkout-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 8px; }
-    .util-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-    .warn { font-size: 0.78rem; color: #fca5a5; min-height: 18px; margin-bottom: 4px; }
-
-    .callback-box {
-      margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--border);
-    }
-    .callback-row { display: grid; grid-template-columns: 120px 1fr; gap: 8px; }
-    .callback-status { font-size: 0.78rem; color: #86efac; min-height: 18px; margin-top: 6px; }
-
-    section.servers { padding: 24px 0 36px; }
-    .sec-title { font-size: 1.45rem; font-weight: 800; margin-bottom: 14px; }
-    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
-    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r); padding: 22px; }
-    .card-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
-    .tag { font-size: 0.72rem; font-weight: 800; text-transform: uppercase; padding: 4px 10px; border-radius: 999px; }
-    .tag-blue { background: var(--accent-bg); color: var(--accent); }
-    .tag-gold { background: var(--gold-bg); color: var(--gold); }
-    .tag-ok { background: rgba(34, 197, 94, 0.14); color: #86efac; }
-    .price { font-size: 1.9rem; font-weight: 800; }
-    .price span { font-size: 0.88rem; color: var(--muted); font-weight: 500; }
-    .price-ves { color: var(--gold); font-size: 0.86rem; margin-bottom: 10px; }
-    .card-actions { display: flex; gap: 10px; flex-wrap: wrap; }
-
-    .toast {
-      position: fixed; top: 82px; right: 20px; z-index: 120;
-      background: var(--surface-2); border: 1px solid var(--green); color: #dcfce7;
-      padding: 10px 15px; border-radius: 11px; font-size: 0.85rem; font-weight: 600;
-      opacity: 0; transform: translateY(-8px); pointer-events: none; transition: 0.2s;
-    }
-    .toast.show { opacity: 1; transform: translateY(0); }
-
-    footer { margin-top: 24px; padding: 24px 0 36px; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.85rem; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
-    footer a { color: var(--accent); text-decoration: none; }
-
-    @media (max-width: 920px) {
-      .hero, .grid-2, .callback-row { grid-template-columns: 1fr; }
-      .status-pill { display: none; }
-    }
+    :root{color-scheme:dark;--bg:#080b12;--panel:#101725;--panel2:#151f30;--line:rgba(255,255,255,.09);--text:#f4f7fb;--muted:#9aa8bb;--cyan:#55e5ff;--violet:#9b8cff;--gold:#ffc96b;--green:#57e39a;--radius:22px;--shadow:0 24px 80px rgba(0,0,0,.38)}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 12% 0%,rgba(54,199,255,.13),transparent 34%),radial-gradient(ellipse at 90% 15%,rgba(132,104,255,.13),transparent 32%),var(--bg);color:var(--text);font-family:'DM Sans',system-ui,sans-serif;min-height:100vh}a{color:inherit}.shell{width:min(1160px,calc(100% - 40px));margin:auto}.mono,.price,.total{font-variant-numeric:tabular-nums;font-feature-settings:'tnum'}
+    header{position:sticky;top:0;z-index:20;background:rgba(8,11,18,.78);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}.nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{font:700 1.28rem 'Space Grotesk';letter-spacing:-.06em;text-decoration:none}.brand b{color:var(--cyan)}.navright{display:flex;align-items:center;gap:12px}.live{display:flex;align-items:center;gap:8px;color:#b9f8d5;font-size:.78rem;font-weight:700;padding:9px 13px;border:1px solid rgba(87,227,154,.2);background:rgba(87,227,154,.07);border-radius:999px}.pulse{width:7px;height:7px;background:var(--green);border-radius:50%;box-shadow:0 0 0 5px rgba(87,227,154,.1)}.lang{display:flex;padding:4px;background:var(--panel);border:1px solid var(--line);border-radius:12px}.lang button{border:0;background:transparent;color:var(--muted);padding:7px 10px;border-radius:8px;font-weight:800;cursor:pointer}.lang button.active{background:var(--panel2);color:var(--cyan)}
+    .hero{padding:62px 0 38px;display:grid;grid-template-columns:1fr .92fr;gap:42px;align-items:center}.eyebrow{display:inline-flex;align-items:center;gap:8px;color:var(--cyan);font-size:.75rem;font-weight:800;letter-spacing:.13em;text-transform:uppercase}.eyebrow:before{content:'';width:22px;height:1px;background:var(--cyan)}h1,h2,h3,p{margin-top:0}h1{font:700 clamp(2.7rem,5.6vw,5rem)/.99 'Space Grotesk';letter-spacing:-.065em;margin:19px 0 18px;max-width:680px}h1 .shine{background:linear-gradient(100deg,var(--cyan),#a6a0ff 75%);-webkit-background-clip:text;background-clip:text;color:transparent}.lead{color:var(--muted);font-size:1.04rem;line-height:1.75;max-width:560px;margin-bottom:25px}.hero-actions{display:flex;gap:12px;flex-wrap:wrap}.btn{display:inline-flex;justify-content:center;align-items:center;gap:9px;text-decoration:none;border:1px solid transparent;border-radius:13px;padding:13px 17px;font:700 .9rem 'DM Sans';cursor:pointer;transition:transform .18s,border-color .18s,filter .18s}.btn:hover{transform:translateY(-2px);filter:brightness(1.08)}.primary{background:linear-gradient(110deg,var(--cyan),#8abaff);color:#071018;box-shadow:0 10px 28px rgba(85,229,255,.15)}.secondary{background:rgba(255,255,255,.035);border-color:var(--line);color:var(--text)}.facts{display:flex;gap:10px;flex-wrap:wrap;margin-top:27px}.fact{border:1px solid var(--line);background:rgba(255,255,255,.025);border-radius:12px;padding:10px 13px;color:var(--muted);font-size:.78rem}.fact strong{color:var(--text);font-family:'Space Grotesk';font-size:.9rem}
+    .visual{position:relative;min-height:390px;display:grid;place-items:center}.orb{position:absolute;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle at 35% 30%,rgba(85,229,255,.22),rgba(126,107,255,.12) 48%,transparent 70%);filter:blur(6px)}.game-card{position:relative;width:min(100%,410px);padding:27px;border:1px solid rgba(151,205,255,.2);border-radius:26px;background:linear-gradient(145deg,rgba(26,39,59,.96),rgba(12,18,30,.97));box-shadow:var(--shadow);transform:rotate(2deg)}.game-card:before{content:'';position:absolute;inset:0;border-radius:inherit;background:linear-gradient(135deg,rgba(85,229,255,.09),transparent 40%,rgba(155,140,255,.1));pointer-events:none}.game-head{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:.72rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase}.badge{color:var(--green);background:rgba(87,227,154,.1);padding:7px 10px;border-radius:99px;letter-spacing:0}.coin{height:170px;display:grid;place-items:center;position:relative}.coin-ring{width:132px;height:132px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(85,229,255,.5);background:radial-gradient(circle,rgba(85,229,255,.2),rgba(85,229,255,.02) 68%);box-shadow:0 0 55px rgba(85,229,255,.12),inset 0 0 25px rgba(85,229,255,.1)}.coin-inner{font:700 2.3rem 'Space Grotesk';color:var(--cyan);text-shadow:0 0 25px rgba(85,229,255,.45)}.game-card h2{font:700 1.6rem 'Space Grotesk';margin:0 0 6px}.game-card p{color:var(--muted);font-size:.86rem;margin:0}.game-bottom{display:flex;justify-content:space-between;align-items:end;border-top:1px solid var(--line);padding-top:18px;margin-top:22px}.game-bottom small{display:block;color:var(--muted);font-size:.7rem;margin-bottom:5px}.game-bottom strong{font:700 1.35rem 'Space Grotesk';color:var(--gold)}
+    .section{padding:28px 0 58px}.section-heading{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:18px}.section-heading h2{font:700 clamp(1.7rem,3vw,2.25rem) 'Space Grotesk';letter-spacing:-.045em;margin:8px 0 0}.section-heading p{color:var(--muted);margin:0;font-size:.88rem}.servers{display:grid;grid-template-columns:1fr 1fr;gap:16px}.server{position:relative;overflow:hidden;padding:23px;border:1px solid var(--line);border-radius:19px;background:linear-gradient(145deg,rgba(18,27,42,.94),rgba(13,19,30,.94));transition:border-color .2s,transform .2s}.server:hover{transform:translateY(-3px);border-color:rgba(85,229,255,.3)}.server:after{content:'';position:absolute;width:160px;height:160px;right:-75px;top:-85px;border-radius:50%;background:rgba(85,229,255,.08);filter:blur(5px)}.server.nemesis:after{background:rgba(255,201,107,.1)}.server-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}.server-label{font-size:.73rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--cyan)}.nemesis .server-label{color:var(--gold)}.available{font-size:.72rem;color:var(--green)}.server h3{font:700 1.25rem 'Space Grotesk';margin-bottom:7px}.price{font:700 1.8rem 'Space Grotesk';margin:0 0 5px}.price small{font:500 .83rem 'DM Sans';color:var(--muted)}.ves{color:var(--gold);font-size:.82rem;margin-bottom:18px}
+    .shop-layout{display:grid;grid-template-columns:.8fr 1.2fr;gap:18px;align-items:start}.info-stack{display:grid;gap:14px}.info-card,.calculator{border:1px solid var(--line);border-radius:var(--radius);background:rgba(16,23,37,.88);padding:22px}.info-card h3{font:700 1.02rem 'Space Grotesk';margin-bottom:15px}.payment-list{display:flex;flex-wrap:wrap;gap:8px}.payment{background:var(--panel2);border:1px solid var(--line);padding:8px 10px;border-radius:9px;font-size:.75rem;font-weight:700;color:#d9e2ef}.trust{list-style:none;padding:0;margin:0;display:grid;gap:12px}.trust li{display:flex;gap:10px;color:var(--muted);font-size:.82rem;line-height:1.5}.check{flex:none;color:var(--green);font-weight:900}.info-note{color:var(--muted);font-size:.76rem;line-height:1.6;margin:13px 0 0}.calculator{border-color:rgba(85,229,255,.27);box-shadow:0 20px 60px rgba(0,0,0,.22);padding:25px}.calc-header{display:flex;justify-content:space-between;gap:15px;align-items:start;margin-bottom:20px}.calc-header h2{font:700 1.45rem 'Space Grotesk';margin:0 0 5px}.calc-header p{color:var(--muted);font-size:.82rem;margin:0}.reset{background:transparent;color:var(--muted);border:1px solid var(--line);padding:7px 10px;border-radius:9px;cursor:pointer}.tabs{display:grid;grid-template-columns:1fr 1fr;gap:7px;padding:5px;background:#090e17;border:1px solid var(--line);border-radius:13px;margin-bottom:18px}.tab{border:0;background:transparent;color:var(--muted);border-radius:9px;padding:11px;font-weight:800;cursor:pointer}.tab.active{background:rgba(85,229,255,.12);color:var(--cyan);box-shadow:inset 0 0 0 1px rgba(85,229,255,.23)}.field{margin-bottom:15px}.field label{display:flex;justify-content:space-between;gap:10px;color:#c5d0df;font-size:.78rem;font-weight:700;margin-bottom:7px}.hint{color:var(--muted);font-weight:500}.field input,.field select{width:100%;padding:12px 13px;border-radius:11px;border:1px solid var(--line);background:#090e17;color:var(--text);font:500 .92rem 'DM Sans';outline:none}.field input:focus,.field select:focus{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(85,229,255,.1)}.quick{display:flex;gap:7px;flex-wrap:wrap;margin:-4px 0 17px}.quick button{background:var(--panel2);border:1px solid var(--line);color:#dbe5f1;border-radius:8px;padding:7px 10px;font-size:.75rem;font-weight:800;cursor:pointer}.quick button:hover{border-color:var(--cyan);color:var(--cyan)}.account{background:rgba(85,229,255,.055);border:1px solid rgba(85,229,255,.18);border-radius:13px;padding:13px;margin:3px 0 16px}.account-head{display:flex;justify-content:space-between;gap:10px;align-items:center;color:var(--cyan);font-size:.72rem;font-weight:800;text-transform:uppercase;letter-spacing:.08em}.account-value{font:600 .9rem 'DM Sans';overflow-wrap:anywhere;margin:9px 0 5px}.account-note{font-size:.73rem;color:var(--muted);line-height:1.5}.copy{border:1px solid rgba(85,229,255,.25);background:rgba(85,229,255,.1);color:var(--cyan);padding:6px 9px;border-radius:8px;font-size:.72rem;font-weight:800;cursor:pointer}.total-box{display:flex;justify-content:space-between;align-items:center;gap:15px;padding:17px;border-radius:14px;background:linear-gradient(110deg,rgba(255,201,107,.11),rgba(255,201,107,.035));border:1px solid rgba(255,201,107,.24);margin:17px 0 9px}.total-label{color:var(--muted);font-size:.75rem;margin-bottom:5px}.rate{font-size:.7rem;color:var(--muted)}.total{text-align:right;font:700 1.55rem 'Space Grotesk';color:var(--gold)}.total-ves{text-align:right;color:#e9d7b6;font-size:.78rem;margin-top:4px}.rate-note{color:var(--muted);font-size:.7rem;line-height:1.5;margin-bottom:13px}.message{width:100%;min-height:100px;resize:vertical;background:#090e17;border:1px solid var(--line);border-radius:11px;color:#c9d5e5;padding:11px;font: .74rem/1.55 'DM Sans';margin:4px 0 13px}.checkout{display:grid;grid-template-columns:1fr 1fr;gap:9px}.whatsapp{background:#25d366;color:#052313}.messenger{background:#1877f2;color:#fff}.utility{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:9px}.warning{min-height:17px;color:#ffaaaa;font-size:.74rem;margin:0 0 7px}.callback{border-top:1px solid var(--line);margin-top:19px;padding-top:17px}.callback h3{font:700 .95rem 'Space Grotesk';margin-bottom:5px}.callback p{color:var(--muted);font-size:.75rem;line-height:1.5}.callback-row{display:grid;grid-template-columns:130px 1fr;gap:8px}.callback-row input,.callback-row select{min-width:0;width:100%;padding:10px;border:1px solid var(--line);border-radius:9px;background:#090e17;color:var(--text)}.callback .btn{width:100%;margin-top:9px}.callback-status{color:var(--green);font-size:.75rem;min-height:18px;margin-top:8px}
+    .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}.step{padding:19px;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.025)}.step-num{font:700 .8rem 'Space Grotesk';color:var(--cyan);margin-bottom:13px}.step h3{font:700 1rem 'Space Grotesk';margin-bottom:7px}.step p{color:var(--muted);font-size:.8rem;line-height:1.6;margin:0}.faq{display:grid;grid-template-columns:1fr 1fr;gap:12px}.faq details{border:1px solid var(--line);background:rgba(255,255,255,.025);border-radius:13px;padding:15px 17px}.faq summary{font-weight:700;font-size:.85rem;cursor:pointer}.faq p{color:var(--muted);font-size:.8rem;line-height:1.6;margin:11px 0 0}footer{border-top:1px solid var(--line);padding:24px 0 35px;color:var(--muted);font-size:.77rem;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}footer strong{color:var(--text)}footer a{color:var(--cyan);text-decoration:none}.toast{position:fixed;right:20px;bottom:20px;z-index:50;padding:12px 16px;border:1px solid rgba(87,227,154,.3);border-radius:12px;background:#10251d;color:#c9ffe0;font-size:.82rem;box-shadow:var(--shadow);opacity:0;transform:translateY(10px);transition:.2s;pointer-events:none}.toast.show{opacity:1;transform:translateY(0)}
+    @media(max-width:900px){.hero{grid-template-columns:1fr .8fr;gap:20px}.shop-layout{grid-template-columns:1fr}.info-stack{grid-template-columns:1fr 1fr}.visual{min-height:330px}.coin{height:135px}.coin-ring{width:115px;height:115px}}
+    @media(max-width:650px){.shell{width:min(100% - 28px,560px)}.nav{height:65px}.live{display:none}.hero{padding:42px 0 25px;grid-template-columns:1fr}.hero h1{font-size:clamp(2.65rem,13vw,4.2rem)}.visual{min-height:300px;margin-top:2px}.game-card{max-width:370px;padding:21px}.coin{height:125px}.section{padding:23px 0 42px}.section-heading{display:block}.section-heading p{margin-top:8px}.servers,.steps,.faq,.info-stack{grid-template-columns:1fr}.server{padding:20px}.calculator{padding:18px}.calc-header h2{font-size:1.25rem}.total{font-size:1.3rem}.checkout,.utility{grid-template-columns:1fr 1fr}.callback-row{grid-template-columns:1fr}.facts{gap:7px}.fact{font-size:.72rem}.hero-actions .btn{flex:1}.game-bottom strong{font-size:1.2rem}}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
   </style>
 </head>
 <body>
-
-  <header>
-    <div class="wrap nav">
-      <a href="#" class="brand">OSNEY<span>DEV</span></a>
-      <div class="nav-actions">
-        <div class="status-pill"><span class="dot"></span><span data-i18n="instant">Instant delivery after payment verification</span></div>
-        <div class="lang">
-          <button type="button" id="btn-en" onclick="setLang('en')">EN</button>
-          <button type="button" id="btn-es" onclick="setLang('es')">ES</button>
-        </div>
-      </div>
-    </div>
-  </header>
-
-  <main class="wrap">
-    <section class="hero">
-      <div>
-        <div class="status-pill" style="margin-bottom:10px;"><span class="dot"></span><span data-i18n="instant">Instant delivery after payment verification</span></div>
-        <h1 data-i18n-html="heroTitle">Minibia <span class="gold">KKs</span> — <span class="accent">Genesis &amp; Nemesis</span></h1>
-        <p class="hero-sub" data-i18n="heroSub">
-          Calculate exact payment in USDT and VES, copy account details, and open WhatsApp or Messenger with your order ready.
-        </p>
-
-        <div class="meta-row">
-          <div class="meta-item mono">15.00 USDT / 1 KK</div>
-          <div class="meta-item mono" id="meta-rate">1 USDT = 1.111,50 VES</div>
-          <div class="meta-item mono">WA: <a href="https://wa.me/584123183549" target="_blank" rel="noopener noreferrer">+58 412-3183549</a></div>
-          <div class="meta-item"><a id="fb-profile" href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer">Facebook</a></div>
-        </div>
-
-        <div class="panel">
-          <h2 data-i18n="payTitle">Accepted Payment Methods</h2>
-          <div class="pay-grid">
-            <span class="pay-chip mono">BS / Pago Móvil: BNC · 04123183549 · CI 23.469.317</span>
-            <span class="pay-chip mono">USDT / Binance: osneyblogs@gmail.com</span>
-            <span class="pay-chip mono">PayPal: osneyfv@gmail.com</span>
-            <span class="pay-chip">Nequi</span>
-            <span class="pay-chip">Zinli</span>
-            <span class="pay-chip">Western Union</span>
-          </div>
-        </div>
-
-        <div class="panel">
-          <h2 data-i18n="trustTitle">Delivery &amp; Anti-Scam</h2>
-          <ul class="trust-list">
-            <li data-i18n="trust1">Instant manual delivery in-game right after payment validation.</li>
-            <li data-i18n="trust2">Network fees (Binance/USDT) or PayPal fees must be covered by the buyer.</li>
-            <li data-i18n="trust3">Only coordinate via +58 412-3183549 or the accounts listed on this page.</li>
-            <li id="hours-line"></li>
-          </ul>
-        </div>
-      </div>
-
-      <!-- CALCULATOR ON TOP -->
-      <aside class="calc-card" id="calculator">
-        <div class="calc-top">
-          <div>
-            <h2 data-i18n="calcTitle">Price Calculator</h2>
-            <p class="calc-sub" data-i18n="calcSub">Pick server, KKs amount, and payment method.</p>
-          </div>
-          <button type="button" class="copy-sm" onclick="resetForm()" data-i18n="reset">Reset</button>
-        </div>
-
-        <div class="server-tabs" role="tablist">
-          <button type="button" class="tab-btn active" id="tab-genesis" onclick="selectServer('genesis')">Genesis</button>
-          <button type="button" class="tab-btn" id="tab-nemesis" onclick="selectServer('nemesis')">Nemesis</button>
-        </div>
-
-        <div class="field">
-          <label for="amount">
-            <span data-i18n="qtyLbl">Amount (KKs)</span>
-            <span class="mono">15.00 USDT / KK</span>
-          </label>
-          <input type="number" id="amount" min="0.5" step="0.5" value="1" oninput="render()" />
-        </div>
-
-        <div class="quick-row">
-          <button type="button" class="chip-btn" onclick="setQty(0.5)">0.5 KK</button>
-          <button type="button" class="chip-btn" onclick="setQty(1)">1 KK</button>
-          <button type="button" class="chip-btn" onclick="setQty(2)">2 KK</button>
-          <button type="button" class="chip-btn" onclick="setQty(5)">5 KK</button>
-          <button type="button" class="chip-btn" onclick="setQty(10)">10 KK</button>
-        </div>
-
-        <div class="field">
-          <label for="payment" data-i18n="methodLbl">Payment method</label>
-          <select id="payment" onchange="render()">
-            <option value="Usdt / Binance">Usdt / Binance</option>
-            <option value="Paypal">Paypal</option>
-            <option value="Pago Movil">Pago Movil</option>
-            <option value="BS">BS</option>
-            <option value="Nequi">Nequi</option>
-            <option value="Zinli">Zinli</option>
-            <option value="Wester">Wester</option>
-          </select>
-        </div>
-
-        <div class="pay-card">
-          <div class="pay-card-top">
-            <span class="mono" style="font-size:0.76rem; color:var(--accent); font-weight:700;" id="pay-label"></span>
-            <button type="button" class="copy-sm" id="copy-pay-btn" onclick="copyAccount()" data-i18n="copy">Copy</button>
-          </div>
-          <div class="mono" style="font-size:0.88rem; word-break:break-word;" id="pay-account"></div>
-          <div style="font-size:0.76rem; color:var(--muted); margin-top:4px;" id="pay-note"></div>
-        </div>
-
-        <div class="field">
-          <label for="charName" data-i18n="charLbl">In-game character name *</label>
-          <input type="text" id="charName" oninput="persistSoft(); render();" placeholder="e.g. YourNick" />
-        </div>
-
-        <div class="field">
-          <label for="refCode" data-i18n="refLbl">Reference / TX ID (optional)</label>
-          <input type="text" id="refCode" oninput="render()" placeholder="TX ID or sender email" />
-        </div>
-
-        <div class="summary-box">
-          <div>
-            <small style="color:var(--muted); display:block;" data-i18n="totalLbl">Total to pay</small>
-            <span class="mono" style="font-size:0.78rem;" id="rate-line"></span>
-          </div>
-          <div>
-            <div class="big mono" id="sum-usdt">15.00 USDT</div>
-            <div class="sub mono" id="sum-ves">≈ 16.672,50 VES</div>
-          </div>
-        </div>
-        <div class="rate-note" id="rate-note"></div>
-
-        <div class="warn" id="warn-msg"></div>
-
-        <textarea id="msg-preview" class="msg-preview mono" readonly></textarea>
-
-        <div class="checkout-btns">
-          <a id="ws-btn" class="btn btn-ws" href="#" target="_blank" rel="noopener noreferrer">WhatsApp</a>
-          <a id="fb-btn" class="btn btn-fb" href="#" target="_blank" rel="noopener noreferrer" onclick="copyForFb()">Messenger</a>
-        </div>
-        <div class="util-btns">
-          <button type="button" class="btn btn-ghost" onclick="copySummary()" data-i18n="copyMsg">Copy message</button>
-          <button type="button" class="btn btn-ghost" onclick="copyShareLink()" data-i18n="copyLink">Copy server link</button>
-        </div>
-
-        <!-- CALLBACK REQUEST TO osneyblogs@gmail.com -->
-        <div class="callback-box">
-          <div class="field" style="margin-bottom:6px;">
-            <label data-i18n="cbTitle">Want someone to contact you?</label>
-            <div class="callback-row">
-              <select id="cb-channel" onchange="updateCbPlaceholder()">
-                <option value="WhatsApp">WhatsApp</option>
-                <option value="Facebook">Facebook</option>
-                <option value="Discord">Discord</option>
-              </select>
-              <input type="text" id="cb-handle" placeholder="+58 412..." />
-            </div>
-          </div>
-          <button type="button" class="btn btn-primary" style="width:100%;" id="cb-btn" onclick="sendCallback()" data-i18n="cbSend">
-            Request contact
-          </button>
-          <div class="callback-status" id="cb-status"></div>
-        </div>
-      </aside>
-    </section>
-
-    <section class="servers">
-      <h2 class="sec-title" data-i18n="serversTitle">Servers</h2>
-      <div class="grid-2">
-        <article class="card" id="genesis">
-          <div class="card-top">
-            <span class="tag tag-blue">Genesis</span>
-            <span class="tag tag-ok" data-i18n="instantTag">Instant</span>
-          </div>
-          <h3>Minibia — Genesis</h3>
-          <div class="price mono">15.00 <span>USDT / 1 KK</span></div>
-          <div class="price-ves mono" id="ves-genesis">≈ 16.672,50 VES</div>
-          <div class="card-actions">
-            <button type="button" class="btn btn-ghost" onclick="selectServer('genesis'); scrollCalc();" data-i18n="selectSrv">Use in calculator</button>
-          </div>
-        </article>
-
-        <article class="card" id="nemesis">
-          <div class="card-top">
-            <span class="tag tag-gold">Nemesis</span>
-            <span class="tag tag-ok" data-i18n="instantTag">Instant</span>
-          </div>
-          <h3>Minibia — Nemesis</h3>
-          <div class="price mono">15.00 <span>USDT / 1 KK</span></div>
-          <div class="price-ves mono" id="ves-nemesis">≈ 16.672,50 VES</div>
-          <div class="card-actions">
-            <button type="button" class="btn btn-ghost" onclick="selectServer('nemesis'); scrollCalc();" data-i18n="selectSrv">Use in calculator</button>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <footer>
-      <div>© 2026 <strong>OSNEYDEV</strong> · <a href="https://wa.me/584123183549" target="_blank" rel="noopener noreferrer">+58 412-3183549</a> · osneyblogs@gmail.com</div>
-      <div class="mono">Cabimas, Venezuela</div>
-    </footer>
-  </main>
-
-  <div class="toast" id="toast"></div>
-
-  <script>
-    // =========================================================================
-    // QUICK CONFIG
-    // =========================================================================
-    const TASA_BS_POR_USDT     = 1111.50;
-    const RATE_UPDATED_DATE    = '2026-12-27';
-    const WHATSAPP_NUMBER      = '584123183549';
-    const FACEBOOK_USER        = 'tu.usuario';
-    const FACEBOOK_PROFILE_URL = 'https://www.facebook.com/';
-    const CALLBACK_EMAIL       = 'osneyblogs@gmail.com';
-    // Web3Forms endpoint (set your public access_key to enable direct email POST)
-    const WEB3FORMS_KEY        = '';
-    const SUPPORT_HOURS        = { en: 'Support hours: Daily, active manual delivery.', es: 'Horario: Todos los días, entrega manual activa.' };
-
-    const SERVERS = {
-      genesis: { en: 'Genesis', es: 'Génesis', price: 15.00 },
-      nemesis: { en: 'Nemesis', es: 'Némesis', price: 15.00 }
-    };
-
-    const PAYMENTS = {
-      'Usdt / Binance': { account: 'osneyblogs@gmail.com', copy: true, note: { en: 'Exact USDT + TX ref. Buyer covers network fee.', es: 'USDT exacto + ref. Comisión de red a cargo del comprador.' } },
-      'Paypal':         { account: 'osneyfv@gmail.com',    copy: true, note: { en: 'Sender email required. Buyer covers PayPal fee.', es: 'Indica correo emisor. Comisión PayPal a cargo del comprador.' } },
-      'Pago Movil':     { account: 'BNC · 04123183549 · CI 23.469.317', copy: true, note: { en: 'VES Pago Móvil. Send reference.', es: 'Pago Móvil en Bs. Reporta la referencia.' } },
-      'BS':             { account: 'BNC · 04123183549 · CI 23.469.317', copy: true, note: { en: 'VES transfer / Pago Móvil.', es: 'Transferencia / Pago Móvil.' } },
-      'Nequi':          { account: 'Ask in chat', copy: false, note: { en: 'Coordinate in chat.', es: 'Coordina por chat.' } },
-      'Zinli':          { account: 'Ask in chat', copy: false, note: { en: 'Coordinate in chat.', es: 'Coordina por chat.' } },
-      'Wester':         { account: 'Ask in chat', copy: false, note: { en: 'Coordinate in chat.', es: 'Coordina por chat.' } }
-    };
-
-    const TXT = {
-      en: {
-        title: 'OSNEYDEV | Minibia KKs Store — Genesis & Nemesis',
-        instant: 'Instant delivery after payment verification',
-        heroTitle: 'Minibia <span class="gold">KKs</span> — <span class="accent">Genesis &amp; Nemesis</span>',
-        heroSub: 'Calculate exact payment in USDT and VES, copy account details, and open WhatsApp or Messenger with your order ready.',
-        payTitle: 'Accepted Payment Methods',
-        trustTitle: 'Delivery & Anti-Scam',
-        trust1: 'Instant manual delivery in-game right after payment validation.',
-        trust2: 'Network fees (Binance/USDT) or PayPal fees must be covered by the buyer.',
-        trust3: 'Only coordinate via +58 412-3183549 or the accounts listed on this page.',
-        calcTitle: 'Price Calculator',
-        calcSub: 'Pick server, KKs amount, and payment method.',
-        reset: 'Reset',
-        qtyLbl: 'Amount (KKs)',
-        methodLbl: 'Payment method',
-        copy: 'Copy',
-        charLbl: 'In-game character name *',
-        refLbl: 'Reference / TX ID (optional)',
-        totalLbl: 'Total to pay',
-        rateNote: 'Manual rate reference (updated ',
-        copyMsg: 'Copy message',
-        copyLink: 'Copy server link',
-        cbTitle: 'Want someone to contact you?',
-        cbSend: 'Request contact',
-        cbNeed: 'Enter your WhatsApp, Facebook, or Discord ID.',
-        cbCooldown: 'Wait a moment before sending another request.',
-        cbSent: 'Request sent to osneyblogs@gmail.com.',
-        cbFallback: 'Email endpoint not configured yet; copied request to clipboard.',
-        serversTitle: 'Servers',
-        instantTag: 'Instant',
-        selectSrv: 'Use in calculator',
-        needChar: 'Enter your in-game character name to send via chat.',
-        copied: 'Copied to clipboard',
-        fbCopied: 'Copied. Paste it in Messenger'
-      },
-      es: {
-        title: 'OSNEYDEV | KKs Minibia — Génesis & Némesis',
-        instant: 'Entrega inmediata tras validar el pago',
-        heroTitle: 'KKs <span class="gold">Minibia</span> — <span class="accent">Génesis &amp; Némesis</span>',
-        heroSub: 'Calcula el monto exacto en USDT y Bs., copia los datos de pago y abre WhatsApp o Messenger con tu pedido listo.',
-        payTitle: 'Métodos de pago aceptados',
-        trustTitle: 'Entrega y antiscam',
-        trust1: 'Entrega manual inmediata en el juego tras validar el pago.',
-        trust2: 'Comisiones de red (Binance/USDT) o PayPal corren por cuenta del comprador.',
-        trust3: 'Solo coordina por +58 412-3183549 o los datos publicados aquí.',
-        calcTitle: 'Calculadora de precios',
-        calcSub: 'Elige servidor, cantidad de KKs y método de pago.',
-        reset: 'Reiniciar',
-        qtyLbl: 'Cantidad (KKs)',
-        methodLbl: 'Método de pago',
-        copy: 'Copiar',
-        charLbl: 'Nombre de personaje en juego *',
-        refLbl: 'Referencia / comprobante (optional)',
-        totalLbl: 'Total a pagar',
-        rateNote: 'Referencia manual de tasa (act. ',
-        copyMsg: 'Copiar mensaje',
-        copyLink: 'Copiar enlace',
-        cbTitle: '¿Quieres que te contacten?',
-        cbSend: 'Solicitar contacto',
-        cbNeed: 'Ingresa tu WhatsApp, Facebook o Discord.',
-        cbCooldown: 'Espera unos segundos antes de enviar otra solicitud.',
-        cbSent: 'Solicitud enviada a osneyblogs@gmail.com.',
-        cbFallback: 'Aún no hay API key de correo; solicitud copiada al portapapeles.',
-        serversTitle: 'Servidores',
-        instantTag: 'Inmediata',
-        selectSrv: 'Usar en calculadora',
-        needChar: 'Escribe el nombre de tu personaje para enviar por chat.',
-        copied: 'Copiado al portapapeles',
-        fbCopied: 'Copiado. Pégalo en Messenger'
-      }
-    };
-
-    let lang = (() => {
-      const saved = localStorage.getItem('osney_lang');
-      if (saved === 'es' || saved === 'en') return saved;
-      const list = navigator.languages?.length ? navigator.languages : [navigator.language || 'en'];
-      return list.some(x => x.toLowerCase().startsWith('es')) ? 'es' : 'en';
-    })();
-
-    let currentServer = 'genesis';
-    let lastCbTime = 0;
-    const vesFmt = n => n.toLocaleString('es-VE', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-
-    function toast(text) {
-      const el = document.getElementById('toast');
-      el.textContent = text;
-      el.classList.add('show');
-      clearTimeout(toast._t);
-      toast._t = setTimeout(() => el.classList.remove('show'), 1900);
-    }
-
-    function scrollCalc() {
-      document.getElementById('calculator').scrollIntoView({ behavior: 'smooth' });
-    }
-
-    function selectServer(server) {
-      currentServer = server;
-      document.getElementById('tab-genesis').classList.toggle('active', server === 'genesis');
-      document.getElementById('tab-nemesis').classList.toggle('active', server === 'nemesis');
-      render();
-    }
-
-    function setQty(n) {
-      document.getElementById('amount').value = n;
-      render();
-    }
-
-    function persistSoft() {
-      localStorage.setItem('osney_char', document.getElementById('charName').value);
-      localStorage.setItem('osney_pay', document.getElementById('payment').value);
-    }
-
-    function resetForm() {
-      currentServer = 'genesis';
-      document.getElementById('amount').value = 1;
-      document.getElementById('payment').value = 'Usdt / Binance';
-      document.getElementById('charName').value = '';
-      document.getElementById('refCode').value = '';
-      document.getElementById('cb-handle').value = '';
-      document.getElementById('cb-status').textContent = '';
-      localStorage.removeItem('osney_char');
-      localStorage.removeItem('osney_pay');
-      selectServer('genesis');
-    }
-
-    function updateCbPlaceholder() {
-      const ch = document.getElementById('cb-channel').value;
-      const inp = document.getElementById('cb-handle');
-      if (ch === 'WhatsApp') inp.placeholder = '+58 412...';
-      else if (ch === 'Facebook') inp.placeholder = 'facebook.com/user';
-      else inp.placeholder = 'discord_user';
-    }
-
-    function setLang(next) {
-      lang = next;
-      localStorage.setItem('osney_lang', next);
-      document.documentElement.lang = next;
-      document.title = TXT[next].title;
-      document.getElementById('btn-en').classList.toggle('active', next === 'en');
-      document.getElementById('btn-es').classList.toggle('active', next === 'es');
-
-      document.querySelectorAll('[data-i18n]').forEach(el => {
-        const k = el.dataset.i18n;
-        if (TXT[next][k]) el.textContent = TXT[next][k];
-      });
-      document.querySelectorAll('[data-i18n-html]').forEach(el => {
-        const k = el.dataset.i18nHtml;
-        if (TXT[next][k]) el.innerHTML = TXT[next][k];
-      });
-
-      document.getElementById('tab-genesis').textContent = SERVERS.genesis[next];
-      document.getElementById('tab-nemesis').textContent = SERVERS.nemesis[next];
-      document.getElementById('meta-rate').textContent = `1 USDT = ${vesFmt(TASA_BS_POR_USDT)} VES`;
-      document.getElementById('ves-genesis').textContent = `≈ ${vesFmt(SERVERS.genesis.price * TASA_BS_POR_USDT)} VES`;
-      document.getElementById('ves-nemesis').textContent = `≈ ${vesFmt(SERVERS.nemesis.price * TASA_BS_POR_USDT)} VES`;
-      document.getElementById('hours-line').textContent = SUPPORT_HOURS[next];
-      document.getElementById('rate-note').textContent = `${TXT[next].rateNote}${RATE_UPDATED_DATE}).`;
-      document.getElementById('fb-profile').href = FACEBOOK_PROFILE_URL;
-      updateCbPlaceholder();
-      render();
-    }
-
-    function buildMsg() {
-      const qty = Math.max(0.5, parseFloat(document.getElementById('amount').value) || 1);
-      const s = SERVERS[currentServer];
-      const method = document.getElementById('payment').value;
-      const pay = PAYMENTS[method];
-      const charName = document.getElementById('charName').value.trim() || '-';
-      const ref = document.getElementById('refCode').value.trim() || '-';
-      const totalUsdt = qty * s.price;
-      const totalVes = totalUsdt * TASA_BS_POR_USDT;
-
-      return [
-        lang === 'es' ? 'Pedido Minibia (OSNEYDEV):' : 'Minibia Order (OSNEYDEV):',
-        `${lang === 'es' ? 'Servidor' : 'Server'}: ${s[lang]}`,
-        `${lang === 'es' ? 'Cantidad' : 'Amount'}: ${qty} KK`,
-        `Total: ${totalUsdt.toFixed(2)} USDT (≈ ${vesFmt(totalVes)} VES @ ${TASA_BS_POR_USDT.toFixed(2)})`,
-        `${lang === 'es' ? 'Pago' : 'Payment'}: ${method} (${pay.account})`,
-        `${lang === 'es' ? 'Personaje' : 'Character'}: ${charName}`,
-        `Ref: ${ref}`,
-        TXT[lang].instant
-      ].join('\n');
-    }
-
-    function render() {
-      const t = TXT[lang];
-      const qty = Math.max(0.5, parseFloat(document.getElementById('amount').value) || 1);
-      const s = SERVERS[currentServer];
-      const totalUsdt = qty * s.price;
-      const totalVes = totalUsdt * TASA_BS_POR_USDT;
-
-      document.getElementById('sum-usdt').textContent = `${totalUsdt.toFixed(2)} USDT`;
-      document.getElementById('sum-ves').textContent = `≈ ${vesFmt(totalVes)} VES`;
-      document.getElementById('rate-line').textContent = `1 USDT = ${vesFmt(TASA_BS_POR_USDT)} VES`;
-
-      const method = document.getElementById('payment').value;
-      const pay = PAYMENTS[method];
-      document.getElementById('pay-label').textContent = method;
-      document.getElementById('pay-account').textContent = pay.account;
-      document.getElementById('pay-note').textContent = pay.note[lang];
-      document.getElementById('copy-pay-btn').style.display = pay.copy ? 'inline-block' : 'none';
-
-      const msg = buildMsg();
-      document.getElementById('msg-preview').value = msg;
-
-      const charOk = document.getElementById('charName').value.trim().length > 0;
-      document.getElementById('warn-msg').textContent = charOk ? '' : t.needChar;
-
-      const ws = document.getElementById('ws-btn');
-      const fb = document.getElementById('fb-btn');
-      ws.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
-      fb.href = `https://m.me/${FACEBOOK_USER}`;
-      ws.style.opacity = charOk ? '1' : '0.6';
-      fb.style.opacity = charOk ? '1' : '0.6';
-    }
-
-    function copyAccount() {
-      const acc = PAYMENTS[document.getElementById('payment').value].account;
-      navigator.clipboard?.writeText(acc).catch(() => {});
-      toast(`${TXT[lang].copied}: ${acc}`);
-    }
-
-    function copySummary() {
-      navigator.clipboard?.writeText(buildMsg()).catch(() => {});
-      toast(TXT[lang].copied);
-    }
-
-    function copyForFb() {
-      navigator.clipboard?.writeText(buildMsg()).catch(() => {});
-      toast(TXT[lang].fbCopied);
-    }
-
-    function copyShareLink() {
-      const url = `${location.origin}${location.pathname}#${currentServer}`;
-      navigator.clipboard?.writeText(url).catch(() => {});
-      toast(`${TXT[lang].copied}: ${url}`);
-    }
-
-    async function sendCallback() {
-      const t = TXT[lang];
-      const statusEl = document.getElementById('cb-status');
-      const channel = document.getElementById('cb-channel').value;
-      const handle = document.getElementById('cb-handle').value.trim();
-
-      if (!handle) { statusEl.textContent = t.cbNeed; return; }
-      const now = Date.now();
-      if (now - lastCbTime < 45000) { statusEl.textContent = t.cbCooldown; return; }
-      lastCbTime = now;
-
-      const payloadText = `${buildMsg()}\nCallback: ${channel} -> ${handle}`;
-
-      if (!WEB3FORMS_KEY) {
-        navigator.clipboard?.writeText(payloadText).catch(() => {});
-        statusEl.textContent = t.cbFallback;
-        return;
-      }
-
-      const btn = document.getElementById('cb-btn');
-      btn.disabled = true;
-      try {
-        const res = await fetch('https://api.web3forms.com/submit', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            access_key: WEB3FORMS_KEY,
-            to: CALLBACK_EMAIL,
-            subject: `Minibia KKs Callback (${channel})`,
-            message: payloadText
-          })
-        });
-        statusEl.textContent = res.ok ? t.cbSent : t.cbFallback;
-      } catch {
-        navigator.clipboard?.writeText(payloadText).catch(() => {});
-        statusEl.textContent = t.cbFallback;
-      } finally {
-        btn.disabled = false;
-      }
-    }
-
-    const savedChar = localStorage.getItem('osney_char');
-    const savedPay = localStorage.getItem('osney_pay');
-    if (savedChar) document.getElementById('charName').value = savedChar;
-    if (savedPay && PAYMENTS[savedPay]) document.getElementById('payment').value = savedPay;
-
-    const hashSrv = location.hash.replace('#', '').toLowerCase();
-    if (hashSrv === 'genesis' || hashSrv === 'nemesis') currentServer = hashSrv;
-
-    setLang(lang);
-    selectServer(currentServer);
-  </script>
-</body>
-</html>
+<header><div class="shell nav"><a class="brand" href="#top" aria-label="OSNEYDEV inicio">OSNEY<b>DEV</b></a><div class="navright"><div class="live"><span class="pulse"></span><span data-i18n="verified">Atención activa · Entrega tras validar el pago</span></div><div class="lang" aria-label="Language"><button id="btn-es" class="active" type="button" onclick="setLang('es')">ES</button><button id="btn-en" type="button" onclick="setLang('en')">EN</button></div></div></div></header>
+<main id="top" class="shell">
+  <section class="hero"><div><div class="eyebrow" data-i18n="eyebrow">MINIBIA · KKs STORE</div><h1 data-i18n-html="heroTitle">Tus próximas <span class="shine">KKs</span><br>empiezan aquí.</h1><p class="lead" data-i18n="heroSub">Compra KKs para Genesis y Nemesis con precios claros, cálculo al instante y coordinación directa. Elige tu servidor y prepara tu pedido en segundos.</p><div class="hero-actions"><a class="btn primary" href="#calculator" data-i18n="heroCta">Calcular mi pedido <span aria-hidden="true">↗</span></a><a class="btn secondary" href="#how" data-i18n="howCta">Cómo funciona</a></div><div class="facts"><div class="fact"><strong>15.00 USDT</strong> / KK</div><div class="fact"><strong>2</strong> servidores</div><div class="fact"><strong>1:1</strong> pedido personalizado</div></div></div>
+    <div class="visual" aria-label="Minibia KKs"><div class="orb"></div><div class="game-card"><div class="game-head"><span>OSNEYDEV / DIGITAL GOODS</span><span class="badge">● ONLINE</span></div><div class="coin"><div class="coin-ring"><div class="coin-inner">KK</div></div></div><h2>MINIBIA KKs</h2><p data-i18n="visualSub">Tu aventura. Tu servidor. Tu siguiente nivel.</p><div class="game-bottom"><div><small data-i18n="starting">PRECIO POR KK</small><strong>15.00 USDT</strong></div><div style="text-align:right"><small>AVAILABLE ON</small><strong style="color:var(--cyan);font-size:1rem">GENESIS / NEMESIS</strong></div></div></div></div>
+  </section>
+  <section class="section" id="servers"><div class="section-heading"><div><div class="eyebrow" data-i18n="chooseServer">ELIGE TU MUNDO</div><h2 data-i18n="serversTitle">Dos servidores. Un solo destino.</h2></div><p data-i18n="serversSub">La misma tarifa transparente en ambos servidores.</p></div><div class="servers">
+    <article class="server"><div class="server-top"><span class="server-label">SERVER 01 / GENESIS</span><span class="available">● <span data-i18n="available">Disponible</span></span></div><h3>Minibia — Genesis</h3><div class="price">15.00 <small>USDT / 1 KK</small></div><div class="ves" id="ves-genesis">≈ 16.672,50 VES</div><button class="btn secondary" type="button" onclick="selectServer('genesis');scrollCalc()" data-i18n="select">Seleccionar Genesis →</button></article>
+    <article class="server nemesis"><div class="server-top"><span class="server-label">SERVER 02 / NEMESIS</span><span class="available">● <span data-i18n="available">Disponible</span></span></div><h3>Minibia — Nemesis</h3><div class="price">15.00 <small>USDT / 1 KK</small></div><div class="ves" id="ves-nemesis">≈ 16.672,50 VES</div><button class="btn secondary" type="button" onclick="selectServer('nemesis');scrollCalc()" data-i18n="selectN">Seleccionar Nemesis →</button></article>
+  </div></section>
+  <section class="section" id="calculator"><div class="section-heading"><div><div class="eyebrow" data-i18n="checkoutEyebrow">PEDIDO PERSONALIZADO</div><h2 data-i18n="checkoutTitle">Calcula tu compra</h2></div><p data-i18n="checkoutSub">El total se actualiza automáticamente.</p></div>
+    <div class="shop-layout"><aside class="info-stack"><div class="info-card"><h3 data-i18n="paymentTitle">Métodos de pago</h3><div class="payment-list"><span class="payment">USDT / Binance</span><span class="payment">PayPal</span><span class="payment">BNC Pago Móvil</span><span class="payment">Transferencia BS</span><span class="payment">Nequi</span><span class="payment">Zinli</span><span class="payment">Western Union</span></div><p class="info-note" data-i18n="paymentNote">Nequi, Zinli y Western Union se coordinan directamente por chat. Las comisiones de red o plataforma corren por cuenta del comprador.</p></div><div class="info-card"><h3 data-i18n="trustTitle">Compra con claridad</h3><ul class="trust"><li><span class="check">✓</span><span data-i18n="trust1">Entrega manual dentro del juego después de verificar el pago.</span></li><li><span class="check">✓</span><span data-i18n="trust2">Confirma siempre los datos antes de transferir.</span></li><li><span class="check">✓</span><span data-i18n="trust3">Coordina únicamente por los canales oficiales publicados aquí.</span></li></ul></div></aside>
+    <div class="calculator"><div class="calc-header"><div><h2 data-i18n="calcTitle">Configura tu pedido</h2><p data-i18n="calcSub">Selecciona servidor, cantidad y método de pago.</p></div><button class="reset" type="button" onclick="resetForm()" data-i18n="reset">Reiniciar</button></div>
+      <div class="tabs" role="tablist" aria-label="Servidor"><button type="button" class="tab active" id="tab-genesis" role="tab" aria-selected="true" onclick="selectServer('genesis')">Genesis</button><button type="button" class="tab" id="tab-nemesis" role="tab" aria-selected="false" onclick="selectServer('nemesis')">Nemesis</button></div>
+      <div class="field"><label for="amount"><span data-i18n="qty">Cantidad de KKs</span><span class="hint">15.00 USDT / KK</span></label><input id="amount" type="number" min="0.5" max="10000" step="0.5" value="1" inputmode="decimal"></div><div class="quick"><button type="button" onclick="setQty(.5)">0.5 KK</button><button type="button" onclick="setQty(1)">1 KK</button><button type="button" onclick="setQty(2)">2 KKs</button><button type="button" onclick="setQty(5)">5 KKs</button><button type="button" onclick="setQty(10)">10 KKs</button></div>
+      <div class="field"><label for="payment" data-i18n="method">Método de pago</label><select id="payment"><option value="Usdt / Binance">USDT / Binance</option><option value="Paypal">PayPal</option><option value="Pago Movil">BNC Pago Móvil</option><option value="BS">Transferencia BS</option><option value="Nequi">Nequi</option><option value="Zinli">Zinli</option><option value="Wester">Western Union</option></select></div>
+      <div class="account"><div class="account-head"><span id="pay-label">USDT / Binance</span><button class="copy" type="button" id="copy-pay-btn" onclick="copyAccount()" data-i18n="copy">Copiar datos</button></div><div class="account-value" id="pay-account">osneyblogs@gmail.com</div><div class="account-note" id="pay-note">Envía el monto exacto en USDT e incluye el ID de transacción.</div></div>
+      <div class="field"><label for="charName"><span data-i18n="char">Nombre de personaje *</span><span class="hint" data-i18n="required">Obligatorio</span></label><input id="charName" type="text" maxlength="40" autocomplete="off" placeholder="Ej. TuNick"></div><div class="field"><label for="refCode" data-i18n="reference">Referencia / ID de transacción (opcional)</label><input id="refCode" type="text" maxlength="100" placeholder="TX ID o correo del emisor"></div>
+      <div class="total-box"><div><div class="total-label" data-i18n="totalLabel">TOTAL A PAGAR</div><div class="rate" id="rate-line">1 USDT = 1.111,50 VES</div></div><div><div class="total" id="sum-usdt">15.00 USDT</div><div class="total-ves" id="sum-ves">≈ 16.672,50 VES</div></div></div><div class="rate-note" id="rate-note">Tasa de referencia manual · Actualizada: 27/12/2026. Confirma la tasa antes de pagar.</div><p class="warning" id="warn-msg" role="status" aria-live="polite"></p><textarea id="msg-preview" class="message" readonly aria-label="Vista previa del pedido"></textarea>
+      <div class="checkout"><a id="ws-btn" class="btn whatsapp" href="https://wa.me/584123183549" target="_blank" rel="noopener noreferrer">WhatsApp ↗</a><a id="fb-btn" class="btn messenger" href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" onclick="copyForFb()">Messenger ↗</a></div><div class="utility"><button class="btn secondary" type="button" onclick="copySummary()" data-i18n="copyMsg">Copiar pedido</button><button class="btn secondary" type="button" onclick="copyShareLink()" data-i18n="copyLink">Copiar enlace</button></div>
+      <div class="callback"><h3 data-i18n="callbackTitle">¿Prefieres que te contacten?</h3><p data-i18n="callbackSub">Prepara una solicitud de contacto por correo. Se abrirá tu aplicación de email para que puedas enviarla.</p><div class="callback-row"><select id="cb-channel" aria-label="Canal"><option>WhatsApp</option><option>Facebook</option><option>Discord</option></select><input id="cb-handle" type="text" placeholder="Tu número o usuario" maxlength="100"></div><button class="btn primary" type="button" onclick="sendCallback()" data-i18n="callbackBtn">Preparar solicitud ↗</button><div class="callback-status" id="cb-status" role="status" aria-live="polite"></div></div>
+    </div></div>
+  </section>
+  <section class="section" id="how"><div class="section-heading"><div><div class="eyebrow" data-i18n="stepsEyebrow">SENCILLO Y DIRECTO</div><h2 data-i18n="stepsTitle">¿Cómo funciona?</h2></div></div><div class="steps"><article class="step"><div class="step-num">01 / CONFIGURA</div><h3 data-i18n="step1Title">Prepara tu pedido</h3><p data-i18n="step1Text">Elige Genesis o Nemesis, indica cuántas KKs necesitas y selecciona cómo pagar.</p></article><article class="step"><div class="step-num">02 / CONTACTA</div><h3 data-i18n="step2Title">Envía los detalles</h3><p data-i18n="step2Text">Abre WhatsApp o Messenger con el resumen de tu pedido listo para compartir.</p></article><article class="step"><div class="step-num">03 / RECIBE</div><h3 data-i18n="step3Title">Valida y recibe</h3><p data-i18n="step3Text">Coordina el pago, espera su verificación y acuerda la entrega manual dentro del juego.</p></article></div></section>
+  <section class="section"><div class="section-heading"><div><div class="eyebrow" data-i18n="faqEyebrow">ANTES DE COMPRAR</div><h2 data-i18n="faqTitle">Preguntas frecuentes</h2></div></div><div class="faq"><details><summary data-i18n="faq1q">¿Cuánto cuesta cada KK?</summary><p data-i18n="faq1a">El precio publicado es 15.00 USDT por KK, tanto en Genesis como en Nemesis.</p></details><details><summary data-i18n="faq2q">¿La entrega es automática?</summary><p data-i18n="faq2a">La entrega es manual dentro del juego después de verificar el pago. Coordina los detalles por el chat oficial.</p></details><details><summary data-i18n="faq3q">¿La tasa en bolívares es en vivo?</summary><p data-i18n="faq3a">No. Es una tasa de referencia manual configurada en la página. Confírmala antes de realizar el pago.</p></details><details><summary data-i18n="faq4q">¿Quién paga las comisiones?</summary><p data-i18n="faq4a">Las comisiones de red de USDT/Binance y las comisiones de PayPal corren por cuenta del comprador.</p></details></div></section>
+  <footer><div>© <span id="year">2026</span> <strong>OSNEYDEV</strong> · <a href="https://wa.me/584123183549" target="_blank" rel="noopener noreferrer">+58 412-3183549</a> · osneyblogs@gmail.com</div><div class="mono">Cabimas, Venezuela · <span data-i18n="footerNote">Minibia KKs · Genesis & Nemesis</span></div></footer>
+</main><div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+  // CONFIGURACIÓN: actualiza la tasa y la fecha cuando corresponda.
+  const CONFIG={rateVES:1111.50,rateDate:'27/12/2026',whatsapp:'584123183549',facebookProfile:'https://www.facebook.com/',messengerUser:'tu.usuario'};
+  const SERVERS={genesis:{en:'Genesis',es:'Genesis',price:15},nemesis:{en:'Nemesis',es:'Nemesis',price:15}};
+  const PAYMENTS={
+    'Usdt / Binance':{label:{es:'USDT / Binance',en:'USDT / Binance'},account:'osneyblogs@gmail.com',copy:true,note:{es:'Envía el monto exacto en USDT. Comparte el ID de transacción. La comisión de red corre por cuenta del comprador.',en:'Send the exact USDT amount and share the transaction ID. Network fees are covered by the buyer.'}},
+    'Paypal':{label:{es:'PayPal',en:'PayPal'},account:'osneyfv@gmail.com',copy:true,note:{es:'Comparte el correo del emisor. La comisión de PayPal corre por cuenta del comprador.',en:'Share the sender email. PayPal fees are covered by the buyer.'}},
+    'Pago Movil':{label:{es:'BNC · Pago Móvil',en:'BNC · Mobile Payment'},account:'BNC · 04123183549 · CI 23.469.317',copy:true,note:{es:'Pago en bolívares. Envía la referencia de la operación.',en:'Pay in VES. Share the transaction reference.'}},
+    'BS':{label:{es:'BNC · Transferencia BS',en:'BNC · VES Transfer'},account:'BNC · 04123183549 · CI 23.469.317',copy:true,note:{es:'Transferencia en bolívares. Envía la referencia.',en:'Bank transfer in VES. Share the transaction reference.'}},
+    'Nequi':{label:{es:'Nequi',en:'Nequi'},account:'Coordinar por chat',copy:false,note:{es:'Solicita los datos por WhatsApp antes de pagar.',en:'Request payment details via WhatsApp before paying.'}},
+    'Zinli':{label:{es:'Zinli',en:'Zinli'},account:'Coordinar por chat',copy:false,note:{es:'Solicita los datos por WhatsApp antes de pagar.',en:'Request payment details via WhatsApp before paying.'}},
+    'Wester':{label:{es:'Western Union',en:'Western Union'},account:'Coordinar por chat',copy:false,note:{es:'Solicita los datos por WhatsApp antes de pagar.',en:'Request payment details via WhatsApp before paying.'}}
+  };
+  const TXT={
+    es:{verified:'Atención activa · Entrega tras validar el pago',eyebrow:'MINIBIA · KKs STORE',heroTitle:'Tus próximas <span class="shine">KKs</span><br>empiezan aquí.',heroSub:'Compra KKs para Genesis y Nemesis con precios claros, cálculo al instante y coordinación directa. Elige tu servidor y prepara tu pedido en segundos.',heroCta:'Calcular mi pedido ↗',howCta:'Cómo funciona',visualSub:'Tu aventura. Tu servidor. Tu siguiente nivel.',starting:'PRECIO POR KK',chooseServer:'ELIGE TU MUNDO',serversTitle:'Dos servidores. Un solo destino.',serversSub:'La misma tarifa transparente en ambos servidores.',available:'Disponible',select:'Seleccionar Genesis →',selectN:'Seleccionar Nemesis →',checkoutEyebrow:'PEDIDO PERSONALIZADO',checkoutTitle:'Calcula tu compra',checkoutSub:'El total se actualiza automáticamente.',paymentTitle:'Métodos de pago',paymentNote:'Nequi, Zinli y Western Union se coordinan directamente por chat. Las comisiones de red o plataforma corren por cuenta del comprador.',trustTitle:'Compra con claridad',trust1:'Entrega manual dentro del juego después de verificar el pago.',trust2:'Confirma siempre los datos antes de transferir.',trust3:'Coordina únicamente por los canales oficiales publicados aquí.',calcTitle:'Configura tu pedido',calcSub:'Selecciona servidor, cantidad y método de pago.',reset:'Reiniciar',qty:'Cantidad de KKs',method:'Método de pago',copy:'Copiar datos',char:'Nombre de personaje *',required:'Obligatorio',reference:'Referencia / ID de transacción (opcional)',totalLabel:'TOTAL A PAGAR',rateNote:'Tasa de referencia manual · Actualizada: ',needChar:'Escribe el nombre de tu personaje para continuar.',invalidQty:'Introduce una cantidad entre 0,5 y 10.000, en incrementos de 0,5.',copyMsg:'Copiar pedido',copyLink:'Copiar enlace',callbackTitle:'¿Prefieres que te contacten?',callbackSub:'Prepara una solicitud de contacto por correo. Se abrirá tu aplicación de email para que puedas enviarla.',callbackBtn:'Preparar solicitud ↗',callbackNeed:'Escribe tu número o usuario para continuar.',callbackReady:'Se abrió tu aplicación de correo con la solicitud preparada.',stepsEyebrow:'SENCILLO Y DIRECTO',stepsTitle:'¿Cómo funciona?',step1Title:'Prepara tu pedido',step1Text:'Elige Genesis o Nemesis, indica cuántas KKs necesitas y selecciona cómo pagar.',step2Title:'Envía los detalles',step2Text:'Abre WhatsApp o Messenger con el resumen de tu pedido listo para compartir.',step3Title:'Valida y recibe',step3Text:'Coordina el pago, espera su verificación y acuerda la entrega manual dentro del juego.',faqEyebrow:'ANTES DE COMPRAR',faqTitle:'Preguntas frecuentes',faq1q:'¿Cuánto cuesta cada KK?',faq1a:'El precio publicado es 15.00 USDT por KK, tanto en Genesis como en Nemesis.',faq2q:'¿La entrega es automática?',faq2a:'La entrega es manual dentro del juego después de verificar el pago. Coordina los detalles por el chat oficial.',faq3q:'¿La tasa en bolívares es en vivo?',faq3a:'No. Es una tasa de referencia manual configurada en la página. Confírmala antes de realizar el pago.',faq4q:'¿Quién paga las comisiones?',faq4a:'Las comisiones de red de USDT/Binance y las comisiones de PayPal corren por cuenta del comprador.',footerNote:'Minibia KKs · Genesis & Nemesis',copied:'Copiado al portapapeles',copyFailed:'No se pudo copiar. Selecciona y copia el texto manualmente.',fbCopied:'Pedido copiado. Pégalo en Messenger.'},
+    en:{verified:'Support active · Delivery after payment verification',eyebrow:'MINIBIA · KKs STORE',heroTitle:'Your next <span class="shine">KKs</span><br>start right here.',heroSub:'Get KKs for Genesis and Nemesis with clear pricing, instant calculations and direct coordination. Choose your server and prepare your order in seconds.',heroCta:'Calculate my order ↗',howCta:'How it works',visualSub:'Your adventure. Your server. Your next level.',starting:'PRICE PER KK',chooseServer:'CHOOSE YOUR WORLD',serversTitle:'Two servers. One destination.',serversSub:'The same transparent rate on both servers.',available:'Available',select:'Select Genesis →',selectN:'Select Nemesis →',checkoutEyebrow:'CUSTOM ORDER',checkoutTitle:'Calculate your purchase',checkoutSub:'Your total updates automatically.',paymentTitle:'Payment methods',paymentNote:'Nequi, Zinli and Western Union are coordinated directly via chat. Network or platform fees are covered by the buyer.',trustTitle:'Buy with confidence',trust1:'Manual in-game delivery after payment verification.',trust2:'Always confirm the details before transferring.',trust3:'Only coordinate through the official channels listed here.',calcTitle:'Build your order',calcSub:'Choose a server, quantity and payment method.',reset:'Reset',qty:'KK quantity',method:'Payment method',copy:'Copy details',char:'In-game character name *',required:'Required',reference:'Reference / TX ID (optional)',totalLabel:'TOTAL TO PAY',rateNote:'Manual reference rate · Updated: ',needChar:'Enter your character name to continue.',invalidQty:'Enter an amount from 0.5 to 10,000, in 0.5 increments.',copyMsg:'Copy order',copyLink:'Copy link',callbackTitle:'Would you like us to contact you?',callbackSub:'Prepare a contact request by email. Your email app will open so you can send it.',callbackBtn:'Prepare request ↗',callbackNeed:'Enter your number or username to continue.',callbackReady:'Your email app opened with the request prepared.',stepsEyebrow:'SIMPLE AND DIRECT',stepsTitle:'How does it work?',step1Title:'Build your order',step1Text:'Choose Genesis or Nemesis, enter the KKs amount and select a payment method.',step2Title:'Send the details',step2Text:'Open WhatsApp or Messenger with your order summary ready to share.',step3Title:'Verify and receive',step3Text:'Coordinate payment, wait for verification and arrange manual in-game delivery.',faqEyebrow:'BEFORE YOU BUY',faqTitle:'Frequently asked questions',faq1q:'How much does each KK cost?',faq1a:'The listed price is 15.00 USDT per KK on both Genesis and Nemesis.',faq2q:'Is delivery automatic?',faq2a:'Delivery is manual in-game after payment verification. Coordinate the details through official chat.',faq3q:'Is the VES exchange rate live?',faq3a:'No. It is a manually configured reference rate. Confirm it before making a payment.',faq4q:'Who pays the fees?',faq4a:'USDT/Binance network fees and PayPal fees are covered by the buyer.',footerNote:'Minibia KKs · Genesis & Nemesis',copied:'Copied to clipboard',copyFailed:'Could not copy. Please select and copy the text manually.',fbCopied:'Order copied. Paste it into Messenger.'}
+  };
+  let lang='es',currentServer='genesis';
+  const $=id=>document.getElementById(id);const fmtVES=n=>n.toLocaleString('es-VE',{minimumFractionDigits:2,maximumFractionDigits:2});
+  function amountValue(){return Number($('amount').value)}
+  function validAmount(){const n=amountValue();return Number.isFinite(n)&&n>=.5&&n<=10000&&Math.abs(n*2-Math.round(n*2))<1e-8}
+  function orderData(){const qty=validAmount()?amountValue():1;const total=qty*SERVERS[currentServer].price;return{qty,total,ves:total*CONFIG.rateVES,method:$('payment').value,pay:PAYMENTS[$('payment').value],character:$('charName').value.trim(),ref:$('refCode').value.trim()}}
+  function buildMsg(){const d=orderData(),s=SERVERS[currentServer];return[lang==='es'?'Pedido Minibia — OSNEYDEV':'Minibia Order — OSNEYDEV',`${lang==='es'?'Servidor':'Server'}: ${s[lang]}`,`${lang==='es'?'Cantidad':'Amount'}: ${d.qty} KK`,`${lang==='es'?'Total':'Total'}: ${d.total.toFixed(2)} USDT (≈ ${fmtVES(d.ves)} VES @ ${CONFIG.rateVES.toFixed(2)})`,`${lang==='es'?'Pago':'Payment'}: ${d.pay.label[lang]} (${d.pay.account})`,`${lang==='es'?'Personaje':'Character'}: ${d.character||'-'}`,`Ref: ${d.ref||'-'}`,TXT[lang].verified].join('\n')}
+  function render(){const t=TXT[lang],d=orderData();$('sum-usdt').textContent=d.total.toFixed(2)+' USDT';$('sum-ves').textContent='≈ '+fmtVES(d.ves)+' VES';$('rate-line').textContent='1 USDT = '+fmtVES(CONFIG.rateVES)+' VES';$('pay-label').textContent=d.pay.label[lang];$('pay-account').textContent=d.pay.account;$('pay-note').textContent=d.pay.note[lang];$('copy-pay-btn').hidden=!d.pay.copy;$('msg-preview').value=buildMsg();$('rate-note').textContent=t.rateNote+CONFIG.rateDate+'. '+(lang==='es'?'Confirma la tasa antes de pagar.':'Confirm the rate before paying.');$('ves-genesis').textContent='≈ '+fmtVES(15*CONFIG.rateVES)+' VES';$('ves-nemesis').textContent='≈ '+fmtVES(15*CONFIG.rateVES)+' VES';$('warn-msg').textContent=!validAmount()?t.invalidQty:(!d.character?t.needChar:'');const ready=validAmount()&&!!d.character;$('ws-btn').href=ready?`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(buildMsg())}`:`https://wa.me/${CONFIG.whatsapp}`;$('ws-btn').setAttribute('aria-disabled',String(!ready));$('fb-btn').href=CONFIG.facebookProfile;}
+  function selectServer(server){currentServer=server;['genesis','nemesis'].forEach(s=>{$('tab-'+s).classList.toggle('active',s===server);$('tab-'+s).setAttribute('aria-selected',String(s===server))});render()}
+  function setQty(n){$('amount').value=n;render()}
+  function toast(msg){const el=$('toast');el.textContent=msg;el.classList.add('show');clearTimeout(toast.timer);toast.timer=setTimeout(()=>el.classList.remove('show'),2300)}
+  async function copyText(text){try{await navigator.clipboard.writeText(text);toast(TXT[lang].copied)}catch{const area=document.createElement('textarea');area.value=text;document.body.appendChild(area);area.select();const ok=document.execCommand('copy');area.remove();toast(ok?TXT[lang].copied:TXT[lang].copyFailed)}}
+  function copyAccount(){const d=orderData();if(d.pay.copy)copyText(d.pay.account)}function copySummary(){copyText(buildMsg())}function copyForFb(){copyText(buildMsg());toast(TXT[lang].fbCopied)}function copyShareLink(){copyText(location.origin+location.pathname+'#'+currentServer)}
+  function resetForm(){ $('amount').value='1';$('payment').value='Usdt / Binance';$('charName').value='';$('refCode').value='';$('cb-handle').value='';$('cb-status').textContent='';selectServer('genesis');}
+  function scrollCalc(){ $('calculator').scrollIntoView({behavior:'smooth',block:'start'});$('charName').focus({preventScroll:true}) }
+  function sendCallback(){const handle=$('cb-handle').value.trim();if(!handle){$('cb-status').textContent=TXT[lang].callbackNeed;return}const body=buildMsg()+'\nContact via: '+$('cb-channel').value+'\nContact: '+handle;const subject=lang==='es'?'Solicitud de contacto OSNEYDEV':'OSNEYDEV contact request';location.href='mailto:osneyblogs@gmail.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);$('cb-status').textContent=TXT[lang].callbackReady}
+  function setLang(next){lang=next;document.documentElement.lang=next;$('btn-es').classList.toggle('active',next==='es');$('btn-en').classList.toggle('active',next==='en');$('btn-es').setAttribute('aria-pressed',String(next==='es'));$('btn-en').setAttribute('aria-pressed',String(next==='en'));document.querySelectorAll('[data-i18n]').forEach(el=>{const key=el.dataset.i18n;if(TXT[next][key])el.textContent=TXT[next][key]});document.querySelectorAll('[data-i18n-html]').forEach(el=>{const key=el.dataset.i18nHtml;if(TXT[next][key])el.innerHTML=TXT[next][key]});$('rate-line').textContent='1 USDT = '+fmtVES(CONFIG.rateVES)+' VES';$('rate-note').textContent=TXT[next].rateNote+CONFIG.rateDate+'. '+(next==='es'?'Confirma la tasa antes de pagar.':'Confirm the rate before paying.');$('charName').placeholder=next==='es'?'Ej. TuNick':'e.g. YourNick';$('refCode').placeholder=next==='es'?'TX ID o correo del emisor':'TX ID or sender email';$('cb-handle').placeholder=next==='es'?'Tu número o usuario':'Your number or username';$('tab-genesis').textContent=SERVERS.genesis[next];$('tab-nemesis').textContent=SERVERS.nemesis[next];document.title=next==='es'?'OSNEYDEV — Minibia KKs | Genesis & Nemesis':'OSNEYDEV — Minibia KKs | Genesis & Nemesis';render()}
+  $('amount').addEventListener('input',render);$('payment').addEventListener('change',render);$('charName').addEventListener('input',render);$('refCode').addEventListener('input',render);$('year').textContent=new Date().getFullYear();const hash=location.hash.slice(1).toLowerCase();if(hash==='genesis'||hash==='nemesis')currentServer=hash;setLang('es');selectServer(currentServer);
+</script>
+</body></html>
